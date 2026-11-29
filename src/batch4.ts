@@ -2847,3 +2847,27 @@ export const batch48: Record<string, ReelConfig> = pinkify({
     (n) => [chic(0, 180, 230, [W1("print it", 4, "italic"), W1("for your plants", 16, "italic", true)], 90), // both on the pink block: white text vanishes on the white table
       chic(180, n - 180, 1380, [W1("print it", 0, "italic"), W1("for your plants", 0, "italic", true)], 90)]), // in the pot the trellis fills the top, so the caption moves down
 });
+
+// ---- Batch 49: one part off the printer, then that same bowl assembled on the black wall, for every bowl with a pull take
+// (no pull take for BamBam, Ravi, Bo or Amy's cream/pink, so they're left out) ----
+const PART_THEN_BOWL: [Shot, Shot, string][] = [
+  [["r_nellie", 2, 1.6, 42], ["k_orange2", 6, 1, 33], "Nellie"],
+  [["p_green_peel", 3, 1.6, 42], ["c_green", 0.3, 1, 33], "Nugget"],
+  [["p_mint_remove", 1, 1.6, 42], ["n_mint2", 3.5, 1, 33], "Jam"],
+  [["r_olive", 2, 1.5, 42], ["c_diag", 0.3, 1, 33], "Phoebe"],
+  [["p_terra_peel", 1, 2, 42], ["b_terra", 0.5, 1, 33], "Chips & Beer"],
+  [["p_yellow_remove", 4, 1.6, 42], ["b_yp2", 0.5, 1, 33], "Theo"],
+  [["t_purplepull", 5, 1.6, 42], ["k_bp2", 4, 1, 33], "Theo, oval"],
+  [["pu_9430", 2, 1.4, 42], ["pu_6160", 0.5, 1, 33], "Pumba"],
+  [["se_6134", 2, 1.4, 42], ["se_6177", 0.5, 1, 33], "Swane & Eddy"],
+  [["br_6183", 1.2, 1.3, 42], ["br_9574", 2.5, 1, 33], "Bruno"],
+  [["hb_6272", 3, 1.5, 42], ["hb_0399", 7, 1, 33], "Honeycomb"],
+  [["fr_0966", 1, 1.4, 42], ["fr_1060", 1, 1, 48], "Frank"],
+];
+export const batch49: Record<string, ReelConfig> = pinkify({
+  PartThenBowl: (() => {
+    let f = 0; const labels: any[] = [];
+    for (const [p, b, name] of PART_THEN_BOWL) { f += p[3]; labels.push(one(f, b[3], name, "italic", 300, 92)); f += b[3]; }
+    return fast("ptb1", PART_THEN_BOWL.flatMap(([p, b]) => [p, b]), (n) => [chic(0, 42, 300, [W1("one part off the printer,", 0), W1("one finished bowl", 0, "italic", true)], 70), ...labels]);
+  })(),
+});
