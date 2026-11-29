@@ -249,7 +249,7 @@ for bar in (range(0) if STYLE=='clickonly' else range(int(END//2)+1)):
             if at(s)<END and (full or s<8): add(pluck(c[a]+12,0.4,0.12), at(s), 0.18)
         for s in (0,6,8,14):
             if live(at(s)): add(bass(r+(7 if s==6 else 0),S16*2), at(s), 0.34)
-    elif STYLE=='garage':   # UK 2-step: skippy kicks, swung hats, organ stabs, vocal chops
+    elif STYLE=='garage':   # UK 2-step: skippy kicks, swung hats, organ stabs, soft keys
         sw=S16*0.3
         for s in range(16):
             t=at(s)+(sw if s%2 else 0)
@@ -261,7 +261,7 @@ for bar in (range(0) if STYLE=='clickonly' else range(int(END//2)+1)):
             if at(s)<END: add(stab(c,0.25), at(s)+sw, 0.13)
         if full:
             for s,a in ((0,3),(3,2),(6,3),(9,1)) if bar%2==0 else ((1,2),(4,3),(8,1),(13,0)):
-                if at(s)<END: add(chop(c[a]+12), at(s), 0.06)
+                if at(s)<END: add(epiano(c[a],0.9), at(s), 0.07)   # soft keys (the beepy vocal chop sounded like a phone ringing)
         for s in (0,3,10):
             if live(at(s)): add(bass(r+(12 if s==3 else 0),S16*2.5), at(s), 0.34)
     elif STYLE=='afro':     # afrobeats: log drum, shaker, 3-3-2 rims, marimba hook
