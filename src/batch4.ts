@@ -2856,14 +2856,16 @@ const PART_THEN_BOWL: [Shot, Shot, string][] = [
   [["p_mint_remove", 1, 1.6, 42], ["n_mint2", 3.5, 1, 33], "Jam"],
   [["r_olive", 2, 1.5, 42], ["c_diag", 0.3, 1, 33], "Phoebe"],
   [["p_terra_peel", 1, 2, 42], ["b_terra", 0.5, 1, 33], "Chips & Beer"],
-  [["p_yellow_remove", 4, 1.6, 42], ["b_yp2", 0.5, 1, 33], "Theo"],
-  [["t_purplepull", 5, 1.6, 42], ["k_bp2", 4, 1, 33], "Theo, oval"],
+  [["p_yellow_remove", 4, 1.6, 42], ["b_yp2", 0.5, 1, 33], "Teo"],
+  [["t_purplepull", 5, 1.6, 42], ["k_bp2", 4, 1, 33], "Theo"],
   [["pu_9430", 2, 1.4, 42], ["pu_6160", 0.5, 1, 33], "Pumba"],
   [["se_6134", 2, 1.4, 42], ["se_6177", 0.5, 1, 33], "Swane & Eddy"],
   [["br_6183", 1.2, 1.3, 42], ["br_9574", 2.5, 1, 33], "Bruno"],
   [["bb_6282", 1.3, 1.6, 42], ["bb_0619", 4, 1, 33], "BamBam"],
-  [["hb_6272", 3, 1.5, 42], ["hb_0399", 7, 1, 33], "Honeycomb"],
-  [["fr_0966", 1, 1.4, 42], ["fr_1060", 1, 1, 48], "Frank"],
+  [["hb_6272", 3, 1.5, 42], ["hb_0399", 7, 1, 33], "Amy"],
+  [["fr_0966", 1, 1.4, 42], ["fr_1060", 1, 1, 33], "Frank"],
+  [["rv_1045", 2.1, 1.6, 42], ["rv_1048", 0.3, 1, 33], "Ravi"],
+  [["ot_1215", 3, 1.6, 42], ["ot_1240", 0.5, 1, 48], "Otis"],
 ];
 export const batch49: Record<string, ReelConfig> = pinkify({
   PartThenBowl: (() => {
@@ -2871,4 +2873,19 @@ export const batch49: Record<string, ReelConfig> = pinkify({
     for (const [p, b, name] of PART_THEN_BOWL) { f += p[3]; labels.push(one(f, b[3], name, "italic", 300, 92)); f += b[3]; }
     return fast("ptb1", PART_THEN_BOWL.flatMap(([p, b]) => [p, b]), (n) => [chic(0, 42, 300, [W1("my camera roll", 0), W1("recently:", 0, "italic", true)], 70), ...labels]);
   })(),
+});
+
+// ---- Batch 50: Otis (green + sand wave double bowl, ot_*): pulls ot_1215 / ot_1223 (green) and ot_1228 (sand) on the black printer,
+// halves pushed together on the desk ot_1229 (only 6-13 s and 18.5-22 s: a face is in frame at 1.5-5 s and 14-17.5 s), steel bowls in ot_1230,
+// the click in hand on the black wall ot_1234 at 0.85 s (sound peak), finished on black ot_1240 / ot_1241, the dog on the rug ot_1243 (0-2.4 s) ----
+export const batch50: Record<string, ReelConfig> = pinkify({
+  OtWait: fast("ot1", [["ot_1215", 3, 1.6, 42], ["ot_1228", 1.2, 1.5, 42], ["ot_1223", 2.8, 1.6, 42], ["ot_1229", 7, 2.5, 39], JF("ot_1234", 0.85, { after: 30 }), ["ot_1241", 0.2, 1, 75]],
+    (n) => [persist(n - 75, "wait until you see", "what this becomes", 230, 80), one(n - 75, 75, "a bowl for Otis.", "italic", 300, 86)]),
+  OtProcessResult: beforeAfter("ot2", ["ot_1215", 2.2, 1.5, 105], ["ot_1240", 0.3, 1, 120], [[W1("Process.", 0, "bold")], [W1("Result.", 0, "bold")]], 260),
+  OtClick: fast("ot3", [["ot_1223", 2.8, 1.6, 39], ["ot_1228", 1.2, 1.5, 39], JFC("ot_1234", 0.85, 45), ["ot_1240", 1, 1, 75]], (n) => [persist(n, "two colours.", "one click.", 230, 90)]),
+  OtMeet: fast("ot4", [["ot_1243", 0.2, 1, 66], ["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], JF("ot_1234", 0.85, { after: 30 }), ["ot_1241", 0.2, 1, 75]],
+    (n) => [one(0, 66, "this is Otis.", "italic", 260, 90), one(66, n - 141, "and this is", "italic", 260, 80), one(n - 75, 75, "Otis's bowl.", "italic", 260, 90)]),
+  OtSteps: fast("ot5", [["ot_1215", 3, 1.8, 36], ["ot_1228", 1.2, 1.8, 36], JF("ot_1234", 0.85, { after: 24 }), ["ot_1230", 4.6, 1.2, 45], ["ot_1243", 0.2, 1, 60], ["ot_1240", 0.5, 1, 60]],
+    (n) => [one(0, 36, "1. print the green", "italic", 260, 76), one(36, 36, "2. print the sand", "italic", 260, 76), one(72, 39, "3. click", "italic", 260, 76),
+      one(111, 45, "4. add the steel bowls", "italic", 260, 76), one(156, 60, "5. call Otis", "italic", 260, 76), one(216, n - 216, "done.", "italic", 260, 90)]),
 });
