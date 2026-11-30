@@ -2898,6 +2898,10 @@ const PTB = (name: string) => PART_THEN_BOWL.find((x) => x[2] === name)!;
 const quick = ([p, b, name]: [Shot, Shot, string], pf: number, bf: number): [Shot, Shot, string] =>
   [[p[0], p[1] + (p[2] * (42 - pf)) / 60, p[2] * 1.15, pf] as Shot, [b[0], b[1], b[2], bf] as Shot, name];
 export const batch51: Record<string, ReelConfig> = pinkify({
+  // easy to print (one colour per part, no AMS) / easy to assemble (halves pushed together on the desk, face-free window) / easy to use (steel bowls in) / the click on black
+  OtEasy: fast("ot7", [["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], ["ot_1229", 7, 1.5, 60], ["ot_1230", 1.8, 1.5, 60], JF("ot_1234", 0.85, { after: 24 }), ["ot_1241", 0.2, 1, 45]],
+    (n) => [one(0, 72, "easy to print (no AMS)", "italic", 260, 62), one(72, 60, "easy to assemble", "italic", 260, 80),
+      one(132, 60, "easy to use", "italic", 260, 80), one(192, n - 192, "Otis.", "italic", 300, 96)]),
   PartThenBowlFast: (() => {
     const list = PART_THEN_BOWL.map((x, i) => quick(x, i === 0 ? 36 : 24, i === PART_THEN_BOWL.length - 1 ? 45 : 21));
     let f = 0; const labels: any[] = [];
