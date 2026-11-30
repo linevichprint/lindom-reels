@@ -2851,7 +2851,7 @@ export const batch48: Record<string, ReelConfig> = pinkify({
 // ---- Batch 49: one part off the printer, then that same bowl assembled on the black wall, for every bowl with a pull take
 // (no pull take for BamBam, Ravi, Bo or Amy's cream/pink, so they're left out) ----
 const PART_THEN_BOWL: [Shot, Shot, string][] = [
-  [["r_nellie", 2, 1.6, 42], ["k_orange2", 6, 1, 33], "Nellie"],
+  [["p_orange_4826", 4.4, 1.6, 42], ["k_orange2", 6, 1, 33], "Nellie"],
   [["p_green_peel", 3, 1.6, 42], ["c_green", 0.3, 1, 33], "Nugget"],
   [["p_mint_remove", 1, 1.6, 42], ["n_mint2", 3.5, 1, 33], "Jam"],
   [["r_olive", 2, 1.5, 42], ["c_diag", 0.3, 1, 33], "Phoebe"],
@@ -2869,6 +2869,6 @@ export const batch49: Record<string, ReelConfig> = pinkify({
   PartThenBowl: (() => {
     let f = 0; const labels: any[] = [];
     for (const [p, b, name] of PART_THEN_BOWL) { f += p[3]; labels.push(one(f, b[3], name, "italic", 300, 92)); f += b[3]; }
-    return fast("ptb1", PART_THEN_BOWL.flatMap(([p, b]) => [p, b]), (n) => [chic(0, 42, 300, [W1("one part off the printer,", 0), W1("one finished bowl", 0, "italic", true)], 70), ...labels]);
+    return fast("ptb1", PART_THEN_BOWL.flatMap(([p, b]) => [p, b]), (n) => [chic(0, 42, 300, [W1("my camera roll", 0), W1("recently:", 0, "italic", true)], 70), ...labels]);
   })(),
 });
