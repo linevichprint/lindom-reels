@@ -2917,3 +2917,23 @@ export const batch51: Record<string, ReelConfig> = pinkify({
     return fast("ptb3", shots, () => caps);
   })(),
 });
+
+// ---- Batch 52: all bowls, pull then result, five caption variants (hook / numbered / "off the plate" / layers / "a bowl for ...") ----
+const ptbReel = (music: string, pf: number, bf: number, caps: { hook?: any[]; hookDur?: number; hookSize?: number; pull?: (i: number, name: string) => string; bowl: (i: number, name: string) => string; size?: number }) => {
+  const last = PART_THEN_BOWL.length - 1;
+  const list = PART_THEN_BOWL.map((x, i) => quick(x, i === 0 && caps.hook ? caps.hookDur ?? 45 : pf, i === last ? bf + 24 : bf));
+  let f = 0; const cs: any[] = [];
+  list.forEach(([p, b, name], i) => {
+    if (i === 0 && caps.hook) cs.push(chic(0, p[3], 300, caps.hook, caps.hookSize ?? 70));
+    else if (caps.pull) cs.push(one(f, p[3], caps.pull(i, name), "italic", 300, caps.size ?? 80));
+    f += p[3]; cs.push(one(f, b[3], caps.bowl(i, name), "italic", 300, caps.size ?? 88)); f += b[3];
+  });
+  return fast(music, list.flatMap(([p, b]) => [p, b]), () => cs);
+};
+export const batch52: Record<string, ReelConfig> = pinkify({
+  PtbTellMe: ptbReel("pw1", 24, 21, { hook: [W1("tell me you print bowls", 0), W1("without telling me", 0, "italic", true)], hookDur: 54, hookSize: 78, bowl: (_, n) => n, size: 88 }),
+  PtbNumbered: ptbReel("pw2", 27, 24, { bowl: (i, n) => `no. ${i + 1}: ${n}`, size: 80 }),
+  PtbOffPlate: ptbReel("pw3", 24, 18, { pull: () => "off the plate", bowl: (_, n) => n }),
+  PtbLayers: ptbReel("pw4", 24, 21, { hook: [W1("700 layers", 0), W1("per bowl", 0, "italic", true)], hookDur: 54, hookSize: 104, bowl: (_, n) => n }),
+  PtbBowlFor: ptbReel("pw5", 33, 27, { hook: [W1("wait until you see", 0), W1("what this becomes", 0, "italic", true)], hookDur: 60, hookSize: 80, bowl: (_, n) => `a bowl for ${n}.`, size: 70 }),
+});
