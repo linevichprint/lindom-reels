@@ -2944,16 +2944,18 @@ export const batch53: Record<string, ReelConfig> = pinkify({
   PtbStlSteps: ptbReel("pst2", 27, 24, { hook: [W1("download.", 0), W1("slice.", 0, "italic", true), W1("print.", 0)], hookDur: 57, hookSize: 90, bowl: (_, n) => n, end: "your turn." }),
 });
 
-// ---- Batch 54: the single (round) bowls only, in a row: Jam (mint), Teo (three layers), Ravi (white + pink). Everything else we make is a double bowl.
+// ---- Batch 54: the single (round) bowls only, in a row: Jam (mint), Teo (three layers), Ravi (white + pink), Pumpkin (pk_*), single Honeycomb (hc_*, red). Everything else we make is a double bowl.
 // Each: printing, the part comes off the plate, the finished bowl on the black wall (last shot of a bowl is always on black) ----
 export const batch54: Record<string, ReelConfig> = pinkify({
   SingleBowls: (() => {
     const list: Shot[] = [
       ["print_mint", 1, 1.6, 45], ["p_mint_remove", 1, 1.6, 42], ["n_mint2", 3.5, 1, 63],
       ["p_yellow", 6, 1.6, 45], ["p_yellow_remove", 4, 1.6, 42], ["b_yp2", 0.5, 1, 63],
-      ["rv_1045", 2.1, 1.6, 45], ["rv_1048", 0.3, 1, 75],
+      ["rv_1045", 2.1, 1.6, 45], ["rv_1048", 0.3, 1, 66],
+      ["pk_9362", 12.5, 1.4, 45], ["pk_9366", 4.4, 1.4, 42], ["pk_9369", 4.0, 1, 63],
+      ["hc_9669", 5.5, 1.8, 45], ["hc_9699", 6.6, 1.4, 42], ["hc_9714", 2.0, 1, 75],
     ];
-    const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"]];
+    const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"], [10, "Pumpkin"], [13, "Honeycomb"]];
     let f = 0; const caps: any[] = [chic(0, 45, 300, [W1("our single bowls", 0), W1("so far", 0, "italic", true)], 78)];
     list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) caps.push(one(f, x[3], nm[1], "italic", 300, 96)); f += x[3]; });
     return fast("sb1", list, () => caps);
