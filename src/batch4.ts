@@ -2956,7 +2956,7 @@ export const batch54: Record<string, ReelConfig> = pinkify({
       ["hc_9669", 5.5, 1.8, 45], ["hc_9699", 6.6, 1.4, 42], ["hc_9714", 2.0, 1, 75],
     ];
     const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"], [10, "Pumpkin"], [13, "Honeycomb"]];
-    let f = 0; const caps: any[] = [chic(0, 45, 300, [W1("our single bowls", 0), W1("so far", 0, "italic", true)], 78)];
+    let f = 0; const caps: any[] = [chic(0, 84, 300, [W1("print it for your dog", 0), W1("or for your shop", 0, "italic", true)], 76)];
     list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) caps.push(one(f, x[3], nm[1], "italic", 300, 96)); f += x[3]; });
     return fast("sb1", list, () => caps);
   })(),
