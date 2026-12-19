@@ -2865,7 +2865,7 @@ const PART_THEN_BOWL: [Shot, Shot, string][] = [
   [["hb_6272", 3, 1.5, 42], ["hb_0399", 7, 1, 33], "Amy"],
   [["fr_0966", 1, 1.4, 42], ["fr_1060", 1, 1, 33], "Frank"],
   [["rv_1045", 2.1, 1.6, 42], ["rv_1048", 0.3, 1, 33], "Ravi"],
-  [["ot_1215", 3, 1.6, 42], ["ot_1240", 0.5, 1, 48], "Otis"],
+  [["ot_1215", 3, 1.6, 42], ["otn_1297", 0.3, 1, 48], "Otis"],
 ];
 export const batch49: Record<string, ReelConfig> = pinkify({
   PartThenBowl: (() => {
@@ -2879,17 +2879,17 @@ export const batch49: Record<string, ReelConfig> = pinkify({
 // halves pushed together on the desk ot_1229 (only 6-13 s and 18.5-22 s: a face is in frame at 1.5-5 s and 14-17.5 s), steel bowls in ot_1230,
 // the dog on the rug in ot_1243 is Amy (our studio dog), not Otis; the click in hand on the black wall ot_1234 at 0.85 s (sound peak), finished on black ot_1240 / ot_1241, the dog on the rug ot_1243 (0-2.4 s) ----
 export const batch50: Record<string, ReelConfig> = pinkify({
-  OtWait: fast("ot1", [["ot_1215", 3, 1.6, 42], ["ot_1228", 1.2, 1.5, 42], ["ot_1223", 2.8, 1.6, 42], ["ot_1229", 7, 2.5, 39], JF("ot_1234", 0.85, { after: 30 }), ["ot_1241", 0.2, 1, 75]],
+  OtWait: fast("ot1", [["ot_1215", 3, 1.6, 42], ["ot_1228", 1.2, 1.5, 42], ["ot_1223", 2.8, 1.6, 42], ["ot_1229", 7, 2.5, 39], JF("ot_1234", 0.85, { after: 30 }), ["otn_1298", 0.3, 1, 75]],
     (n) => [persist(n - 75, "wait until you see", "what this becomes", 230, 80), one(n - 75, 75, "a bowl for Otis.", "italic", 300, 86)]),
-  OtProcessResult: beforeAfter("ot2", ["ot_1215", 2.2, 1.5, 105], ["ot_1240", 0.3, 1, 120], [[W1("Process.", 0, "bold")], [W1("Result.", 0, "bold")]], 260),
-  OtClick: fast("ot3", [["ot_1223", 2.8, 1.6, 39], ["ot_1228", 1.2, 1.5, 39], JFC("ot_1234", 0.85, 45), ["ot_1240", 1, 1, 75]], (n) => [persist(n, "two colours.", "one click.", 230, 90)]),
-  OtMeet: fast("ot4", [["ot_1243", 0.2, 1, 66], ["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], JF("ot_1234", 0.85, { after: 30 }), ["ot_1241", 0.2, 1, 75]],
+  OtProcessResult: beforeAfter("ot2", ["ot_1215", 2.2, 1.5, 105], ["otn_1297", 0.3, 1, 114], [[W1("Process.", 0, "bold")], [W1("Result.", 0, "bold")]], 260),
+  OtClick: fast("ot3", [["ot_1223", 2.8, 1.6, 39], ["ot_1228", 1.2, 1.5, 39], JFC("ot_1234", 0.85, 45), ["otn_1297", 0.3, 1, 75]], (n) => [persist(n, "two colours.", "one click.", 230, 90)]),
+  OtMeet: fast("ot4", [["ot_1243", 0.2, 1, 66], ["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], JF("ot_1234", 0.85, { after: 30 }), ["otn_1298", 0.3, 1, 75]],
     (n) => [one(0, 66, "this is Amy, our studio dog.", "italic", 260, 74), one(66, n - 141, "and today we made", "italic", 260, 80), one(n - 75, 75, "a bowl for Otis.", "italic", 260, 86)]),
-  OtSteps: fast("ot5", [["ot_1224", 4, 2.5, 36], ["ot_1215", 3, 1.8, 36], ["ot_1228", 1.2, 1.8, 36], JF("ot_1234", 0.85, { after: 24 }), ["ot_1230", 4.6, 1.2, 45], ["ot_1243", 0.2, 1, 60], ["ot_1240", 0.5, 1, 60]],
+  OtSteps: fast("ot5", [["ot_1224", 4, 2.5, 36], ["ot_1215", 3, 1.8, 36], ["ot_1228", 1.2, 1.8, 36], JF("ot_1234", 0.85, { after: 24 }), ["ot_1230", 4.6, 1.2, 45], ["ot_1243", 0.2, 1, 60], ["otn_1297", 0.3, 1, 60]],
     (n) => [one(0, 36, "1. new spool", "italic", 260, 76), one(36, 36, "2. print the green", "italic", 260, 76), one(72, 36, "3. print the sand", "italic", 260, 76), one(108, 39, "4. click", "italic", 260, 76),
       one(147, 45, "5. add the steel bowls", "italic", 260, 76), one(192, 60, "6. Amy checks it", "italic", 260, 76), one(252, n - 252, "done.", "italic", 260, 90)]),
   // spool change ot_1224: only the windows with no face (a face is in frame at 35-39 s and ~44 s)
-  OtSpool: fast("ot6", [["ot_1224", 4, 2.5, 36], ["ot_1224", 48, 3, 33], ["ot_1224", 65, 3, 30], ["ot_1215", 3, 1.8, 36], ["ot_1228", 1.2, 1.8, 36], JF("ot_1234", 0.85, { after: 30 }), ["ot_1241", 0.2, 1, 75]],
+  OtSpool: fast("ot6", [["ot_1224", 4, 2.5, 36], ["ot_1224", 48, 3, 33], ["ot_1224", 65, 3, 30], ["ot_1215", 3, 1.8, 36], ["ot_1228", 1.2, 1.8, 36], JF("ot_1234", 0.85, { after: 30 }), ["otn_1298", 0.3, 1, 75]],
     (n) => [persist(n - 75, "it all starts", "with a new spool", 230, 80), one(n - 75, 75, "Otis.", "italic", 300, 96)]),
 });
 
@@ -2899,7 +2899,7 @@ const quick = ([p, b, name]: [Shot, Shot, string], pf: number, bf: number): [Sho
   [[p[0], p[1] + (p[2] * (42 - pf)) / 60, p[2] * 1.15, pf] as Shot, [b[0], b[1], b[2], bf] as Shot, name];
 export const batch51: Record<string, ReelConfig> = pinkify({
   // easy to print (one colour per part, no AMS) / easy to assemble (halves pushed together on the desk, face-free window) / easy to use (steel bowls in) / the click on black
-  OtEasy: fast("ot7", [["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], ["ot_1229", 7, 1.5, 60], ["ot_1230", 1.8, 1.5, 60], JF("ot_1234", 0.85, { after: 24 }), ["ot_1241", 0.2, 1, 45]],
+  OtEasy: fast("ot7", [["ot_1215", 3, 1.6, 36], ["ot_1228", 1.2, 1.6, 36], ["ot_1229", 7, 1.5, 60], ["ot_1230", 1.8, 1.5, 60], JF("ot_1234", 0.85, { after: 24 }), ["otn_1298", 0.3, 1, 45]],
     (n) => [one(0, 72, "easy to print (no AMS)", "italic", 260, 62), one(72, 60, "easy to assemble", "italic", 260, 80),
       one(132, 60, "easy to use", "italic", 260, 80), one(192, n - 192, "Otis.", "italic", 300, 96)]),
   PartThenBowlFast: (() => {
@@ -2919,9 +2919,9 @@ export const batch51: Record<string, ReelConfig> = pinkify({
 });
 
 // ---- Batch 52: all bowls, pull then result, five caption variants (hook / numbered / "off the plate" / layers / "a bowl for ...") ----
-const ptbReel = (music: string, pf: number, bf: number, caps: { hook?: any[]; hookDur?: number; hookSize?: number; end?: string; pull?: (i: number, name: string) => string; bowl: (i: number, name: string) => string; size?: number }) => {
-  const last = PART_THEN_BOWL.length - 1;
-  const list = PART_THEN_BOWL.map((x, i) => quick(x, i === 0 && caps.hook ? caps.hookDur ?? 45 : pf, i === last ? bf + 24 : bf));
+const ptbReel = (music: string, pf: number, bf: number, caps: { hook?: any[]; hookDur?: number; hookSize?: number; end?: string; src?: [Shot, Shot, string][]; pull?: (i: number, name: string) => string; bowl: (i: number, name: string) => string; size?: number }) => {
+  const src = caps.src ?? PART_THEN_BOWL; const last = src.length - 1;
+  const list = src.map((x, i) => quick(x, i === 0 && caps.hook ? caps.hookDur ?? 45 : pf, i === last ? bf + 24 : bf));
   let f = 0; const cs: any[] = [];
   list.forEach(([p, b, name], i) => {
     if (i === 0 && caps.hook) cs.push(chic(0, p[3], 300, caps.hook, caps.hookSize ?? 70));
@@ -2960,4 +2960,35 @@ export const batch54: Record<string, ReelConfig> = pinkify({
     list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) caps.push(one(f, x[3], nm[1], "italic", 300, 96)); f += x[3]; });
     return fast("sb1", list, () => caps);
   })(),
+});
+
+// ---- Batch 55: Lia (pink + grey wave double bowl, li_*: parts li_2028 / li_2029 on the desk, joins li_2036 (click 1.85 s), finished li_2037 / li_2032 / li_2033,
+// packing li_6476 / li_6478, both sped up; faces at li_6476 1.5-3 s and 13.5 s, li_6478 0.5-1.6 s, li_2028 0-3 s are skipped), the wave bowls in a row,
+// the year recap, and the process + family studio (prn_1015-1018: dad and the kids are from behind except prn_1017 6.5-8.7 and prn_1018 6.2-7.8: dad in profile, skipped) ----
+const LIA: [Shot, Shot, string] = [["li_2028", 44, 2, 42], ["li_2037", 2.2, 1, 48], "L\u00eda"];
+export const batch55: Record<string, ReelConfig> = pinkify({
+  LiaBeforeAfter: beforeAfter("la1", ["li_2028", 14, 4, 90], ["li_2037", 2.2, 1, 120], [[W1("before.", 0, "bold")], [W1("after.", 0, "bold")]], 260),
+  LiaClick: fast("la2", [["li_2028", 44, 2, 45], JF("li_2036", 1.85, { after: 30 }), ["li_2037", 2.2, 1, 75]],
+    (n) => [persist(n - 75, "from a pile of parts", "to a bowl", 230, 80), one(n - 75, 75, "L\u00eda.", "italic", 300, 96)]),
+  LiaPack: fast("la3", [["li_6476", 0, 1.5, 22], ["li_6476", 3.4, 3, 94], ["li_6478", 2.2, 3, 90], ["li_2037", 2.2, 1, 75]],
+    (n) => [persist(n - 75, "pack an order with me", "(sped up)", 230, 76), one(n - 75, 75, "L\u00eda.", "italic", 300, 96)]),
+  WaveThree: fast("wv1", [["ot_1215", 3, 1.6, 42], JF("ot_1234", 0.85, { label: "Otis", after: 30 }), ["pu_9430", 2, 1.4, 42], JF("pu_6158", 5.8, { label: "Pumba", after: 30 }),
+    ["li_2028", 44, 2, 42], JF("li_2036", 1.85, { label: "L\u00eda", after: 45 })], (n) => [persist(n, "our most popular model", "so far", 100, 66),
+      one(42, 45, "Otis", "italic", 330, 96), one(129, 45, "Pumba", "italic", 330, 96), one(216, 60, "L\u00eda", "italic", 330, 96)]),
+  YearInBowls: ptbReel("yr1", 24, 21, { src: [...PART_THEN_BOWL, LIA], hook: [W1("2026 in bowls", 0), W1("our year", 0, "italic", true)], hookDur: 57, hookSize: 92, bowl: (_, n) => n, end: "thank you for 2026" }),
+  ProcFamily: (() => {
+    const L: (Shot | Sc)[] = [["prn_1015", 0.2, 1, 60], ["prn_1017", 3.4, 1, 45], D(PR.spool, 45), D(PR.close, 45), ["p_green_peel", 3, 1.6, 42], ["c_green", 0.3, 1, 45], ["prn_1018", 0.2, 1, 60], ["prn_1018", 8.4, 1, 45]];
+    return fast("fam2", L, (n) => [persist(n, "how a bowl gets made", "in our family studio", 230, 70),
+      ...runs([["the team", [L[0], L[1]]], ["a new spool", [L[2]]], ["printing", [L[3]]], ["off the plate", [L[4]]], ["Nugget", [L[5]]], ["made in Barcelona", [L[6], L[7]]]], 68)]);
+  })(),
+});
+
+// ---- Batch 56: ski day highlights (ski_*: 48 phone / action-cam clips of the kids on the slope). Close-ups with faces (ski_09, ski_35, ski_37, ski_47) and the
+// kids facing the camera in the open are skipped or kept short; mostly distance shots, from behind, lift top-down views (helmets only) and the sunset ones ----
+export const batch56: Record<string, ReelConfig> = pinkify({
+  SkiHighlights: fast("sk9", [
+    ["ski_16", 1, 1.2, 30], ["ski_48", 0.5, 1, 24], ["ski_13", 1, 1, 30], ["ski_14", 3, 1, 24], ["ski_18", 2, 1, 30], ["ski_36", 2, 1.4, 36], ["ski_19", 4, 1.2, 30],
+    ["ski_08", 1, 1.2, 24], ["ski_23", 2, 1, 30], ["ski_33", 1, 1, 30], ["ski_43", 1, 1, 24], ["ski_11", 1, 1.6, 30], ["ski_41", 1, 1, 30], ["ski_07", 0.5, 1, 24],
+    ["ski_32", 2, 1.4, 30], ["ski_17", 0.3, 1, 24], ["ski_38", 1, 1.3, 30], ["ski_27", 2, 1.2, 30], ["ski_12", 3, 1, 24], ["ski_45", 2, 1.1, 30], ["ski_34", 1, 1.3, 30], ["ski_08", 3, 1.3, 36],
+  ], (n) => [chic(0, 75, 300, [W1("best moments", 0), W1("of our ski day", 0, "italic", true)], 84), bottom(n - 66, 66, "see you on the slope", 70)]),
 });
