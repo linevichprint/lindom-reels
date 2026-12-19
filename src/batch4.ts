@@ -2971,15 +2971,18 @@ export const batch55: Record<string, ReelConfig> = pinkify({
   LiaClick: fast("la2", [["li_2028", 44, 2, 45], JF("li_2036", 1.85, { after: 30 }), ["li_2037", 2.2, 1, 75]],
     (n) => [persist(n - 75, "from a pile of parts", "to a bowl", 230, 80), one(n - 75, 75, "L\u00eda.", "italic", 300, 96)]),
   LiaPack: fast("la3", [["li_6476", 0, 1.5, 22], ["li_6476", 3.4, 3, 94], ["li_6478", 2.2, 3, 90], ["li_2037", 2.2, 1, 75]],
-    (n) => [persist(n - 75, "pack an order with me", "(sped up)", 230, 76), one(n - 75, 75, "L\u00eda.", "italic", 300, 96)]),
+    (n) => [chic(0, n - 75, 230, [W1("pack an order with me", 0, "italic", true)], 76), one(n - 75, 75, "L\u00eda.", "italic", 300, 96)]),
   WaveThree: fast("wv1", [["ot_1215", 3, 1.6, 42], JF("ot_1234", 0.85, { label: "Otis", after: 30 }), ["pu_9430", 2, 1.4, 42], JF("pu_6158", 5.8, { label: "Pumba", after: 30 }),
-    ["li_2028", 44, 2, 42], JF("li_2036", 1.85, { label: "L\u00eda", after: 45 })], (n) => [persist(n, "our most popular model", "so far", 100, 66),
+    ["li_2028", 44, 2, 42], JF("li_2036", 1.85, { label: "L\u00eda", after: 45 }), ["d_tongue", 0, 1, 63], ["dog2", 0.3, 1, 45]], (n) => [persist(n - 108, "our most popular model", "so far", 100, 66), one(n - 108, 108, "and many other happy dogs", "italic", 1460, 64),
       one(42, 45, "Otis", "italic", 330, 96), one(129, 45, "Pumba", "italic", 330, 96), one(216, 60, "L\u00eda", "italic", 330, 96)]),
-  YearInBowls: ptbReel("yr1", 24, 21, { src: [...PART_THEN_BOWL, LIA], hook: [W1("2026 in bowls", 0), W1("our year", 0, "italic", true)], hookDur: 57, hookSize: 92, bowl: (_, n) => n, end: "thank you for 2026" }),
+  YearInBowls: ptbReel("yr1", 24, 21, { src: [...PART_THEN_BOWL, LIA], hook: [W1("2026 in bowls", 0), W1("our year and", 0, "italic", true), W1("most popular models", 0, "italic", true)], hookDur: 63, hookSize: 76, bowl: (_, n) => n, end: "thank you for 2026" }),
   ProcFamily: (() => {
-    const L: (Shot | Sc)[] = [["prn_1015", 0.2, 1, 60], ["prn_1017", 3.4, 1, 45], D(PR.spool, 45), D(PR.close, 45), ["p_green_peel", 3, 1.6, 42], ["c_green", 0.3, 1, 45], ["prn_1018", 0.2, 1, 60], ["prn_1018", 8.4, 1, 45]];
+    const L: (Shot | Sc)[] = [["prn_1015", 0.2, 1, 60], ["prn_1017", 3.4, 1, 45], ["p_mint_load", 5, 1.5, 45], D(PR.close, 45), ["p_green_peel", 3, 1.6, 42], ["c_green", 0.3, 1, 45],
+      ["prn_1018", 0.2, 1, 60], ["ot_1243", 0.2, 1, 60], ["mp_9372", 0.5, 1, 60, { zoom: [1.1, 1.5] }]];
+    const before = sumD(L.slice(0, 7));
     return fast("fam2", L, (n) => [persist(n, "how a bowl gets made", "in our family studio", 230, 70),
-      ...runs([["the team", [L[0], L[1]]], ["a new spool", [L[2]]], ["printing", [L[3]]], ["off the plate", [L[4]]], ["Nugget", [L[5]]], ["made in Barcelona", [L[6], L[7]]]], 68)]);
+      ...runs([["the team", [L[0], L[1]]], ["a new spool", [L[2]]], ["printing", [L[3]]], ["off the plate", [L[4]]], ["a bowl", [L[5]]], ["made in Barcelona", [L[6]]]], 68),
+      one(before, 60, "quality assistant", "italic", 440, 72), bottom(before + 60, 60, "printed all over the world", 72)]);
   })(),
 });
 
@@ -2990,5 +2993,5 @@ export const batch56: Record<string, ReelConfig> = pinkify({
     ["ski_16", 1, 1.2, 30], ["ski_48", 0.5, 1, 24], ["ski_13", 1, 1, 30], ["ski_14", 3, 1, 24], ["ski_18", 2, 1, 30], ["ski_36", 2, 1.4, 36], ["ski_19", 4, 1.2, 30],
     ["ski_08", 1, 1.2, 24], ["ski_23", 2, 1, 30], ["ski_33", 1, 1, 30], ["ski_43", 1, 1, 24], ["ski_11", 1, 1.6, 30], ["ski_41", 1, 1, 30], ["ski_07", 0.5, 1, 24],
     ["ski_32", 2, 1.4, 30], ["ski_17", 0.3, 1, 24], ["ski_38", 1, 1.3, 30], ["ski_27", 2, 1.2, 30], ["ski_12", 3, 1, 24], ["ski_45", 2, 1.1, 30], ["ski_34", 1, 1.3, 30], ["ski_08", 3, 1.3, 36],
-  ], (n) => [chic(0, 75, 300, [W1("best moments", 0), W1("of our ski day", 0, "italic", true)], 84), bottom(n - 66, 66, "see you on the slope", 70)]),
+  ], () => []),
 });
