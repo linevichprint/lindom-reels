@@ -2995,3 +2995,58 @@ export const batch56: Record<string, ReelConfig> = pinkify({
     ["ski_32", 2, 1.4, 30], ["ski_17", 0.3, 1, 24], ["ski_38", 1, 1.3, 30], ["ski_27", 2, 1.2, 30], ["ski_12", 3, 1, 24], ["ski_45", 2, 1.1, 30], ["ski_34", 1, 1.3, 30], ["ski_08", 3, 1.3, 36],
   ], () => []),
 });
+
+// ---- Batch 57: New Year / 2026 recap themes (27 reels). Dog clips: no top caption over d_tongue / d_studio (head at the top). Kids: only from behind
+// (prn_1016 0.2-3 s, prn_1015 0.2-4 s). Spanish versions for Reyes Magos. ----
+const BKN: Record<string, Shot> = { otis: ["otn_1298", 0.3, 1, 45], otis2: ["otn_1297", 0.3, 1, 45], lia: ["li_2037", 2.2, 1, 45], ravi: ["rv_1048", 0.3, 1, 45], bamb: ["bb_0619", 4, 1, 45], frank: ["fr_1060", 1, 1, 45] };
+const SPOOL: Shot = ["p_mint_load", 5, 1.5, 45];
+export const batch57: Record<string, ReelConfig> = pinkify({
+  // 2026 recap, studio and makers
+  Ny01Leaving: listReel("ny01", "things we're leaving", "behind in 2026", [G("failed prints", [["fail", 1, 1, 45]]), G("tangled filament", [["fail", 2.5, 0.6, 45]]), G("beige", [D(BK.swane, 45)]), G("hello, colour", [D(BK.orange, 24), D(BK.pyr, 24), D(BKN.otis, 30)])], 68),
+  Ny02FirstYear: fast("ny02", [D(PR.spool, 45), D(PR.close, 45), ["as_6831", 2.6, 1, 45], D(BK.amy, 45), D(BK.honey, 45), D(BKN.lia, 45)],
+    (n) => [persist(n, "our first year", "as a tiny print studio", 230, 72), bottom(0, n, "since June 1", 64)]),
+  Ny03InPrints: fast("ny03", [D(PR.close, 24), D(PR.green, 24), D(PR.blue, 24), D(PR.theo, 24), D(PR.pumba, 24), D(PR.swane, 24), D(PR.honey, 24), D(PR.bruno, 24), D(BKN.otis2, 36)],
+    (n) => [persist(n, "2026", "in prints", 230, 104)]),
+  Ny04MapFilled: fast("ny04", [MAP.pin, MAP.new1, MAP.new2, MAP.new3, MAP.eu, MAP.world, MAP.am, MAP.aus], (n) => [chic(0, n, 230, [W1("2026:", 0), W1("the year the map", 0, "italic", true), W1("filled up", 0, "italic", true)], 72)]),
+  Ny05EveryStar: fast("ny05", [["mp_0605", 0, 1, 15, { zoom: [1.6, 1.7], origin: "35% 30%" }], MAP.pin2, MAP.wall, MAP.new3, MAP.close, MAP.world], (n) => [persist(n, "every star we added", "in 2026", 230, 78)]),
+  Ny06NyePrinter: fast("ny06", [["print_wide", 0.5, 1, 60], D(PR.close, 60), ["print_mint", 3, 0.5, 60], ["th_p3", 0, 3, 45, NAPS]],
+    (n) => [persist(n, "POV: your printer works", "through New Year's Eve", 230, 66), bottom(n - 90, 90, "11:59 pm", 80)]),
+  Ny07Me2027: fast("ny07", [D(BK.orange, 24), D(BK.blue, 24), D(BK.green, 24), D(BK.mint, 24), D(BK.pyr, 24), D(BK.honey, 24), D(BKN.otis, 24), D(BKN.lia, 24), D(BKN.ravi, 24), D(BK.terra, 30)],
+    (n) => [persist(n, "2027 me:", "more colors, no beige", 230, 80)]),
+  Ny08NewSpool: fast("ny08", [D(PR.spool, 45), SPOOL, ["ot_1224", 4, 2.5, 36], ["ot_1224", 65, 3, 30], D(PR.close, 45), D(BK.mint, 45)], (n) => [persist(n, "new year,", "new spool", 230, 100)]),
+  Ny09IfPrint: fast("ny09", [["fail", 1, 1, 60], ["fail", 2.5, 0.7, 45], ["ot_1215", 3, 1.6, 42], JF("ot_1234", 0.85, { after: 30 }), D(BKN.otis, 60)],
+    (n) => [chic(0, n, 250, [W1("if 2026 was a print:", 2)], 72), bottom(0, 105, "it started like this", 70), bottom(105, n - 105, "and ended like this", 70)]),
+  Ny10Sign: fast("ny10", [["p_lineup", 0.3, 1, 45], D(PR.close, 30), ["as_6831", 2.6, 1, 30], ["box", 0, 0.7, 30], D(BKN.lia, 30), MAP.world], (n) => [chic(0, n, 230, [W1("this is your sign", 0), W1("to start printing", 0, "italic", true), W1("to sell in 2027", 0, "italic", true)], 70)]),
+  // New Year with the dog
+  Ny21AmyResolutions: listReel("ny21", "Amy's", "2027 resolutions", [G("1. more treats", [["d_treat", 5, 1, 60]]), G("2. longer walks by the sea", [["d_marina", 0.5, 1, 60]]), G("3. a nap on every sofa", [["d_sofa", 1.5, 1, 60]]),
+    G("4. supervise every print", [["ot_1243", 0.2, 1, 60]]), G("5. zero beige", [D(BK.honey, 45)])], 62, 76),
+  Ny22NewBowl: fast("ny22", [D(BKN.lia, 36), D(BKN.otis, 36), D(BKN.ravi, 36), D(BK.honey, 36), ["dog2", 0, 1, 60]], (n) => [persist(n, "new year,", "new bowl", 230, 100)]),
+  Ny28Pov1225: fast("ny28", [["print_wide", 0.5, 1, 60], D(PR.close, 45), ["n_pack", 4, 2.5, 45], ["box", 0, 0.7, 45], D(BKN.frank, 45)],
+    (n) => [chic(0, n, 230, [W1("POV: you're a", 0), W1("3D printing person", 0), W1("and it's December 25", 0, "italic", true)], 64), bottom(n - 90, 90, "(the printer is still running)", 58)]),
+  Ny29Santa: fast("ny29", [["n_workshop", 1, 2, 45], ["w_8791", 0.5, 1.5, 45], ["prn_1015", 0.2, 1, 60], ["li_6476", 3.4, 3, 60], ["w_8799", 0, 1.6, 45], D(BK.honey, 45)],
+    (n) => [persist(n, "Santa's workshop", "(ours, in Barcelona)", 230, 80)]),
+  // kids' pegboard (gifts)
+  Ny37GiftsKids: listReel("ny37", "christmas gifts for kids", "you can 3D print", [G("a cup with bunny ears", [d(SKP.bunny, 30), SKW.bunny]), G("a basket", [d(SKD.baskets, 30), SKW.basket]), G("tiny drawers", [d(SKD.drawers, 30), SKW.drawers]),
+    G("a hook for teddies", [d(SKD.hook, 30), SKW.hook]), G("a heart lamp", [d(SKD.lamp, 30), SKW.lampOn])], 62, 66),
+  Ny38PrintedGirls: listReel("ny38", "what we printed", "for our girls this year", [G("our helpers", [["prn_1016", 0.2, 1, 45]]), G("a bunny cup", [d(SKP.bunny, 30), SKW.bunny]), G("a basket", [d(SKP.pink, 30), SKW.basket]),
+    G("tiny drawers", [d(SKO.drawers, 30), SKW.drawers]), G("a heart lamp", [d(SKD.lamp, 30), SKW.lamp])], 62, 68),
+  Ny39KidsGlow: fast("ny39", [["sk_0213", 0.2, 0.2, 90], SKW.wall, d(SKW.stripes, 40), d(SKW.hook, 40), ["sk_0432", 2, 1.5, 45], d(SKW.lamp, 45)],
+    (n) => [persist(n, "kids' room glow-up", "for 2027", 230, 76), bottom(0, 90, "before", 70), bottom(90, n - 90, "after", 70)]),
+  Ny40KidsAsked: listReel("ny40", "things our kids asked", "the printer for this year", [G("a bunny cup", [d(SKO.bunny, 30), SKW.bunny]), G("tiny drawers", [d(SKO.drawersL, 30), SKW.drawers]), G("a lamp that glows", [SKW.lampOn]),
+    G("a hook for teddies", [d(SKD.hook, 30), SKW.hook]), G("and a bowl for Amy", [["dog2", 0, 1, 60]])], 60, 64),
+  // Reyes Magos (Spanish)
+  Ny41ReyesAmy: listReel("ny41", "lo que los Reyes", "trajeron a Amy", [G("un cuenco con su nombre", [["dog", 0.3, 1, 60]]), G("mucho cariño", [["am_0601", 2, 1, 60]]), G("premios, claro", [["d_treat", 5, 1, 60]]), G("y paseos junto al mar", [["d_marina", 0.5, 1, 60]])], 62, 74),
+  Ny42ReyesImprimen: listReel("ny42", "los Reyes Magos", "imprimen en 3D", [G("Melchor carga el filamento", [SPOOL]), G("Gaspar vigila la primera capa", [D(PR.close, 45)]), G("Baltasar saca la pieza", [["as_6831", 2.6, 1, 45]]), G("y la entregan", [D(BKN.lia, 45)])], 58, 72),
+  Ny43Carta: listReel("ny43", "carta a los Reyes Magos", "de una impresora 3D", [G("quiero más filamento", [D(PR.spool, 45)]), G("menos spaghetti", [["fail", 1, 1, 45]]), G("una primera capa perfecta", [D(PR.green, 45)]), G("y muchos perros felices", [["dog", 0.3, 1, 60]])], 60, 62),
+  Ny442026Capas: fast("ny44", [D(PR.honey, 45), ["se_9452", 10, 8, 45], ["hb_0374", 4, 8, 45], D(PR.bruno, 45), JF("br_9574", 0.95, { after: 30 }), D(BKN.otis, 45)],
+    (n) => [persist(n, "2026", "en capas", 230, 100), bottom(0, n, "cada cuenco: unas 700 capas", 58)]),
+  Ny45Adios: fast("ny45", [["fail", 1, 1, 45], ["fail", 2.5, 0.6, 30], D(BK.swane, 30), D(BK.orange, 24), D(BK.blue, 24), D(BK.green, 24), D(BK.mint, 24), D(BKN.lia, 24), D(BKN.otis, 45)],
+    (n) => [persist(n, "adiós 2026,", "hola 2027", 230, 90), bottom(n - 165, 165, "colores sí, beige cero", 66)]),
+  // for makers
+  Ny46Midnight: fast("ny46", [["print_wide", 0.5, 1, 60], D(PR.close, 60), ["print_mint", 5, 0.5, 60], D(PR.wide, 45)],
+    (n) => [chic(0, n, 230, [W1("3D printing people", 0), W1("on New Year's Eve:", 0), W1("checking the printer", 0, "italic", true), W1("at midnight", 0, "italic", true)], 62)]),
+  Ny47At1159: fast("ny47", [["print_wide", 0.5, 1, 60], D(PR.close, 60), ["print_blue", 0.5, 0.5, 60], D(PR.wide, 45)], (n) => [chic(0, 90, 230, [W1("me at 11:59 pm", 0), W1("on New Year's Eve:", 0)], 68), chic(90, n - 90, 230, [W1("me at 11:59 pm", 0), W1("on New Year's Eve:", 0), W1("is the print still going?", 0, "italic", true)], 68)]),
+  Ny48Only2026: listReel("ny48", "things only 3D printing people", "did in 2026", [G("named a spool", [["unbox", 3, 1.5, 45]]), G("watched the first layer like a movie", [D(PR.green, 45)]), G("celebrated a perfect plate pop", [["as_6831", 2.6, 1, 45]]),
+    G("grieved over spaghetti", [["fail", 1, 1, 45]]), G("said “just one more colour”", [["b_spools", 0, 1, 45]])], 50, 52),
+  Ny49Filament: fast("ny49", [["b_spools", 0, 1, 60], ["unbox", 3, 1.5, 45], ["b_spools", 0, 0.7, 45], SPOOL, ["t_load", 4, 2, 45]], (n) => [persist(n, "the 3D printing resolution nobody keeps:", "“I'll organize my filament”", 230, 56)]),
+});
