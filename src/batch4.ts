@@ -3062,7 +3062,7 @@ export const batch58: Record<string, ReelConfig> = pinkify({
       ["mn_2509", 2.2, 0.85, 42, ZE], ["mn_2512", 3.6, 0.85, 42, ZE], ["mn_2513", 3.0, 0.85, 35, ZE], ["mn_2514", 2.9, 0.85, 35, ZE],
       ["mn_2525b", 3.4, 0.85, 49, ZP], ["mn_2525c", 1.6, 0.85, 35, ZP], ["mn_2530", 0, 1, 245]];
     const n = sumD(L); const over = 245;
-    return fast("mp3", L, () => [chic(0, n, 190, [W1("our 2026:", 0), W1("our orders landed", 0), W1("in 106 cities in 27 countries", 0, "italic", true)], 64)]);
+    return fast("mp3", L, () => [chic(0, 75, 190, [W1("our 2026", 0, "italic", true)], 96), chic(75, n - 75, 190, [W1("orders landed", 0), W1("in 106 cities in 27 countries", 0, "italic", true)], 60)]);
   })(),
   MapNewStars4: (() => {
     const L: Shot[] = [["mn_2524", 3.6, 0.85, 42, ZA], ["mn_2520", 2.7, 0.85, 42, ZA], ["mn_2510", 3.3, 0.85, 46, ZA], ["mn_2518", 3.1, 0.85, 42, ZA],
