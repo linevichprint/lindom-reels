@@ -3050,3 +3050,17 @@ export const batch57: Record<string, ReelConfig> = pinkify({
     G("grieved over spaghetti", [["fail", 1, 1, 45]]), G("said “just one more colour”", [["b_spools", 0, 1, 45]])], 50, 52),
   Ny49Filament: fast("ny49", [["b_spools", 0, 1, 60], ["unbox", 3, 1.5, 45], ["b_spools", 0, 0.7, 45], SPOOL, ["t_load", 4, 2, 45]], (n) => [persist(n, "the 3D printing resolution nobody keeps:", "“I'll organize my filament”", 230, 56)]),
 });
+
+// ---- Batch 58: the new map clips (Dec 26, IMG_2496-2530): the FINAL star placement only (one person, no fail, no head, no third hand), zoomed to the place:
+// Americas (2524, 2520, 2510, 2518), Europe (2509, 2512, 2513, 2514), Asia-Pacific (2525b, 2525c); then the overview pan of the whole map (2530, latest).
+// Skipped: head in frame (2517, 2525 start, 2511 at 34 s), a third hand (2502, 2507, 2509 first take, 2519, 2523), fails/double takes. ----
+const ZA = { zoom: [1.5, 1.5] as [number, number], origin: "22% 42%" }, ZE = { zoom: [1.5, 1.5] as [number, number], origin: "88% 30%" }, ZP = { zoom: [1.4, 1.4] as [number, number], origin: "72% 72%" };
+export const batch58: Record<string, ReelConfig> = pinkify({
+  MapNewStars: (() => {
+    const L: Shot[] = [["mn_2524", 0.8, 1.3, 90, ZA], ["mn_2520", 0.3, 1.3, 80, ZA], ["mn_2510", 0.4, 1.3, 90, ZA], ["mn_2518", 0.3, 1.3, 80, ZA],
+      ["mn_2509", 0, 1.2, 80, ZE], ["mn_2512", 0.5, 1.4, 90, ZE], ["mn_2513", 0, 1.4, 80, ZE], ["mn_2514", 0.3, 1.4, 84, ZE],
+      ["mn_2525b", 0.5, 1.3, 90, ZP], ["mn_2525c", 0, 1.1, 75, ZP], ["mn_2530", 0, 1, 250]];
+    const n = sumD(L); const over = 250;
+    return fast("mp1", L, () => [chic(0, 90, 200, [W1("new stars", 0), W1("on our map", 0, "italic", true)], 84), chic(n - over, over, 200, [W1("the map", 0), W1("right now", 0, "italic", true)], 84)]);
+  })(),
+});
