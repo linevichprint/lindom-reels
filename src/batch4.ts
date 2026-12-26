@@ -3121,4 +3121,9 @@ export const batch58: Record<string, ReelConfig> = pinkify({
     const n = sumD(L); const over = 250;
     return fast("mp1", L, () => [chic(0, 90, 200, [W1("new stars", 0), W1("on our map", 0, "italic", true)], 84), chic(n - over, over, 200, [W1("the map", 0), W1("right now", 0, "italic", true)], 84)]);
   })(),
+  BowlsOnBlack: (() => {
+    const src = [...PART_THEN_BOWL, LIA];
+    const L: Shot[] = src.map(([, b], i) => [b[0], b[1], b[2], i === src.length - 1 ? 60 : 36] as Shot);
+    return fast("bk1", L, () => []);
+  })(),
 });
