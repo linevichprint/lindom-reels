@@ -3056,6 +3056,21 @@ export const batch57: Record<string, ReelConfig> = pinkify({
 // Skipped: head in frame (2517, 2525 start, 2511 at 34 s), a third hand (2502, 2507, 2509 first take, 2519, 2523), fails/double takes. ----
 const ZA = { zoom: [1.5, 1.5] as [number, number], origin: "22% 42%" }, ZE = { zoom: [1.5, 1.5] as [number, number], origin: "88% 30%" }, ZP = { zoom: [1.4, 1.4] as [number, number], origin: "72% 72%" };
 export const batch58: Record<string, ReelConfig> = pinkify({
+  // v3: same cut with the 2026 results text; v4: same cut with no text at all
+  MapNewStars3: (() => {
+    const L: Shot[] = [["mn_2524", 3.6, 0.85, 42, ZA], ["mn_2520", 2.7, 0.85, 42, ZA], ["mn_2510", 3.3, 0.85, 46, ZA], ["mn_2518", 3.1, 0.85, 42, ZA],
+      ["mn_2509", 2.2, 0.85, 42, ZE], ["mn_2512", 3.6, 0.85, 42, ZE], ["mn_2513", 3.0, 0.85, 35, ZE], ["mn_2514", 2.9, 0.85, 35, ZE],
+      ["mn_2525b", 3.4, 0.85, 49, ZP], ["mn_2525c", 1.6, 0.85, 35, ZP], ["mn_2530", 0, 1, 245]];
+    const n = sumD(L); const over = 245;
+    return fast("mp3", L, () => [chic(0, n - over, 200, [W1("our 2026 results:", 0), W1("106 cities, 27 countries", 0, "italic", true)], 70),
+      chic(n - over, over, 200, [W1("our models printed in", 0), W1("106 cities in 27 countries", 0, "italic", true)], 66)]);
+  })(),
+  MapNewStars4: (() => {
+    const L: Shot[] = [["mn_2524", 3.6, 0.85, 42, ZA], ["mn_2520", 2.7, 0.85, 42, ZA], ["mn_2510", 3.3, 0.85, 46, ZA], ["mn_2518", 3.1, 0.85, 42, ZA],
+      ["mn_2509", 2.2, 0.85, 42, ZE], ["mn_2512", 3.6, 0.85, 42, ZE], ["mn_2513", 3.0, 0.85, 35, ZE], ["mn_2514", 2.9, 0.85, 35, ZE],
+      ["mn_2525b", 3.4, 0.85, 49, ZP], ["mn_2525c", 1.6, 0.85, 35, ZP], ["mn_2530", 0, 1, 245]];
+    return fast("mp4", L, () => []);
+  })(),
   // v2: only the moment the star is pressed in and the hand leaves (about a second per take), slightly slowed (0.85x)
   MapNewStars2: (() => {
     const L: Shot[] = [["mn_2524", 3.6, 0.85, 42, ZA], ["mn_2520", 2.7, 0.85, 42, ZA], ["mn_2510", 3.3, 0.85, 46, ZA], ["mn_2518", 3.1, 0.85, 42, ZA],
