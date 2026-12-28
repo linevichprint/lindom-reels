@@ -46,6 +46,7 @@ export type Caption = { from: number; dur: number } & (
   | { kind: "progress"; top?: number }
   | { kind: "timer"; to: number; top?: number; size?: number } // counts 0:00 up to `to` minutes over the caption
   | { kind: "cover"; until: number }
+  | { kind: "sub"; text: string; top?: number; size?: number }
   | { kind: "review"; subject: string; stars: number; text: string; by?: string; top?: number }
 );
 
@@ -340,6 +341,15 @@ const Progress: React.FC<{ top?: number; dur: number }> = ({ top = 1500, dur }) 
   );
 };
 
+const Sub: React.FC<{ text: string; top: number; size: number }> = ({ text, top, size }) => {
+  const o = (w: number) => [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y]) => `${x * w}px ${y * w}px 0 black`).join(", ");
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
+      <div style={{ fontFamily: sans, fontWeight: 700, fontSize: size, color: "white", textShadow: `${o(4)}, 0 4px 14px rgba(0,0,0,0.6)`, textAlign: "center", width: 940, lineHeight: 1.2 }}>{text}</div>
+    </AbsoluteFill>
+  );
+};
+
 const Cover: React.FC<{ until: number }> = ({ until }) => {
   const frame = useCurrentFrame();
   const x = interpolate(frame, [until, until + 7], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -419,6 +429,7 @@ export const Reel: React.FC<{ config: ReelConfig; voiceover: boolean }> = ({ con
         {c.kind === "profile" ? <Profile name={c.name} role={c.role} about={c.about} skills={c.skills} top={c.top} /> : null}
         {c.kind === "progress" ? <Progress top={c.top} dur={c.dur} /> : null}
         {c.kind === "timer" ? <Timer to={c.to} dur={c.dur} top={c.top} size={c.size} /> : null}
+        {c.kind === "sub" ? <Sub text={c.text} top={c.top ?? 1420} size={c.size ?? 58} /> : null}
         {c.kind === "cover" ? <Cover until={c.until} /> : null}
       </Sequence>
     ))}
