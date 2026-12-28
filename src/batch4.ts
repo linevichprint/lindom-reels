@@ -3146,7 +3146,7 @@ export const batch59: Record<string, ReelConfig> = pinkify({
   FaCrown: faCrown("fa1", [["she thinks", "it's a crown"], ["we think", "it's a bowl"], ["the dog thinks", "it's dinner"]]),
   FaCrownEs: faCrown("fa2", [["ella cree que es", "una corona"], ["nosotros, que es", "un comedero"], ["el perro, que es", "la cena"]]),
   FaSteps: fast("fa3", [["fa_2531", 3.3, 1.4, 45], FA.pull, FA.top(30), FA.steel(30), FA.done],
-    (n) => ([[0, 90, "pink", "goes first"], [90, 75, "white", "goes on top"], [165, 60, "steel", "goes in"], [225, n - 225, "dinner", "goes here"]] as [number, number, string, string][]).map(([f, d, a, b]) => chic(f, d, 230, [W1(a, 0, "italic"), W1(b, 0)], 78))),
+    (n) => ([[0, 90, "magenta", "goes first"], [90, 75, "white", "goes on top"], [165, 60, "steel", "goes in"], [225, n - 225, "dinner", "goes here"]] as [number, number, string, string][]).map(([f, d, a, b]) => chic(f, d, 230, [W1(a, 0, "italic"), W1(b, 0)], 78))),
   FaBeforeAfter: beforeAfter("fa4", ["fa_2532", 0.3, 1, 90], ["fa_2651", 4.6, 0.8, 105, FB], [[W1("before.", 0, "bold")], [W1("after.", 0, "bold")]], 260),
   FaSteel: fast("fa5", [["fa_2661", 2, 0.65, 60], FA.steel(45), ["fa_2651", 4.8, 0.8, 75, FB]],
     (n) => [chic(0, 60, 230, [W1("yes,", 0), W1("it's 3D printed", 0, "italic", true)], 76), chic(60, n - 60, 230, [W1("but the bowl", 0), W1("is steel", 0, "italic", true)], 76), one(135, n - 135, "food and water only touch the steel", "serif", 1460, 46)]),
