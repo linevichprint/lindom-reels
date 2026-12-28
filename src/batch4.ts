@@ -3198,7 +3198,7 @@ const X = (c: string, st: number, rate = 1): Shot => [c, st, rate, 0];
 export const batch61: Record<string, ReelConfig> = pinkify({
   VoiceNight: vreel("vn1", "vm1", [[X("t_load", 4, 1.2)], [X("print_close", 1, 1), X("print_mint", 1, 1)], [X("p_mint_long", 8, 2.5)], [X("p_lineup", 0.5, 0.8)]],
     ["Before bed, we load the color, press print, and turn off the light.", "All night it draws one thin line... then another one on top.", "About seven hundred layers later, it's morning.", "And there's a dog bowl on the table."]),
-  VoiceSpool: vreel("vn2", "vm2", [[X("spool", 0.1, 1)], [X("spool", 1.6, 0.75)], [X("print_mint", 0.5, 1.2), X("p_mint_long", 6, 1.5)], [X("p_mint_remove", 1, 1)], [X("bowl_mint", 1, 1)], [X("dog", 0.3, 1)]],
+  VoiceSpool: vreel("vn2", "vm2", [[X("spool", 0.1, 1)], [X("spool", 1.6, 0.75)], [X("print_mint", 0.5, 1.2), X("p_mint_long", 6, 1.5)], [X("p_mint_remove", 1, 1)], [X("bowl_mint", 1, 1)], [X("n_mint2", 3.5, 1)]],
     ["I used to be a spool.", "I sat on a shelf for weeks, next to a very smug pink one.", "Then someone picked me up, heated me to over two hundred degrees, and moved me around for hours.", "Rude.", "But now I have a name on me.", "And a dog who comes running."]),
   VoiceFail: vreel("vn3", "vm3", [[X("print_green", 0, 1)], [X("print_close", 0.5, 1)], [X("print_wide", 2, 1)], [X("fail", 0.2, 0.9)], [X("fail", 2.8, 0.8), X("b_spools", 0, 1), X("p_mint_load", 6, 1.3)]],
     ["This was going to be a dog bowl.", "The first layer was perfect.", "We even said it out loud: this one's going well.", "Never say that out loud.", "Same file, new spool, start again."]),
