@@ -3157,3 +3157,63 @@ export const batch59: Record<string, ReelConfig> = pinkify({
   FaEasy: fast("fe1", [["fa_2531", 3.3, 1.4, 36, FZ0], FA.pull, ["fa_2649", 1.4, 2.2, 36, FZ], FA.top(18), FA.steel(18), FA.done],
     (n) => [chic(0, 72, 230, [W1("easy to print", 0), W1("(no AMS)", 0, "italic", true)], 78), chic(72, 99, 230, [W1("easy to assemble", 0), W1("(glue in)", 0, "italic", true)], 78), chic(171, n - 171, 230, [W1("easy to use", 0), W1("(steel bowl drops in)", 0, "italic", true)], 78)]),
 });
+
+// ---- Batch 60: family studio reels from the process folder: kf_4573/4574/4576/4581 (the kids sort printed pieces, dad at the printers; backs, hair and hands only;
+// kf_4581 4.2-6.8 s skipped: dad's face turns), prn_1015-1018 (safe windows as in batch 55), f_tools (pegboard), f_drawing (kids' drawing), qc_new (quality assistant) ----
+export const batch60: Record<string, ReelConfig> = pinkify({
+  FamHelpers: fast("ff1", [["kf_4581", 0.2, 1, 45], ["kf_4573", 0.2, 1, 60], ["kf_4576", 8, 1, 60], ["kf_4573", 6.8, 1, 54], ["kf_4581", 7.2, 1, 45]],
+    (n) => [chic(0, 105, 230, [W1("our little", 0), W1("helpers", 0, "italic", true)], 92), chic(105, 114, 230, [W1("sorting", 0), W1("the prints", 0, "italic", true)], 84), chic(219, n - 219, 230, [W1("Saturday", 0), W1("shift", 0, "italic", true)], 92)]),
+  FamPov: fast("ff2", [["prn_1015", 0.2, 1, 54], ["prn_1016", 0.2, 1, 54], ["kf_4574", 5.5, 1, 60], ["prn_1018", 0.2, 1, 60], ["kf_4576", 8, 1, 60]],
+    (n) => [chic(0, 108, 230, [W1("POV:", 0), W1("your family is your team", 0, "italic", true)], 80), one(108, 60, "dad runs the printers", "italic", 230, 72), one(168, 60, "the kids run quality control", "italic", 230, 66), one(228, n - 228, "small family studio", "italic", 230, 78)]),
+  FamWeek: (() => {
+    const days: [string, string, Shot][] = [["monday", "we print", D(PR.close, 45)], ["tuesday", "we pull", ["p_green_peel", 3, 1.6, 45]], ["wednesday", "we assemble", ["c_green", 0.3, 1, 45]],
+      ["thursday", "we pack", ["li_6476", 3.4, 3, 45]], ["friday", "dad", ["prn_1015", 0.2, 1, 45]], ["saturday", "the kids sort", ["kf_4573", 6.8, 1, 45]]];
+    const L: Shot[] = [...days.map((x) => x[2]), ["ot_1243", 0.2, 1, 60]];
+    const caps: any[] = days.map(([d, t], i) => chic(i * 45, 45, 230, [W1(d + ":", 0), W1(t, 0, "italic", true)], 78));
+    caps.push(bottom(270, 60, "sunday: Amy checks it all", 64));
+    return fast("ff3", L, () => caps);
+  })(),
+  FamTools: fast("ff4", [["f_tools", 0, 1, 45], ["f_drawing", 0.3, 1, 45], ["qc_new", 0.5, 0.8, 60], ["prn_1017", 3.4, 1, 45], ["kf_4573", 6.8, 1, 45]],
+    (n) => [one(0, 45, "tools.", "italic", 230, 100), one(45, 45, "inspiration.", "italic", 230, 92), bottom(90, 60, "quality control.", 84), one(150, 45, "work.", "italic", 230, 100), one(195, n - 195, "family.", "italic", 230, 100)]),
+});
+
+// ---- Batch 61: voiced reels (Kokoro am_michael 1.1x; the Spanish one is macOS Eddy es_ES), one sentence per scene with process footage matched to the words; subtitles at the bottom ----
+const VD: Record<string, number[]> = {
+  vn1: [3.31, 3.57, 2.57, 1.81], vn2: [1.31, 3.58, 5.6, 0.64, 1.68, 1.49], vn3: [1.81, 1.59, 2.92, 1.52, 1.97], vn4: [2.03, 0.59, 4.11, 1.15, 2.91], vn5: [1.93, 1.5, 3.98, 1.18, 2.65],
+  vn6: [2.24, 1.03, 4.86, 3.71], vn7: [1.23, 1.47, 2.76, 1.63, 1.5], vn8: [3.01, 4.44, 1.84, 1.7], vn9: [4.41, 3.46, 2.64, 1.54],
+};
+const vreel = (id: string, music: string, shots: Shot[][], texts: string[]) => {
+  let f = 0; const scs: Sc[] = []; const caps: any[] = [];
+  VD[id].forEach((sec, i) => {
+    const d = Math.round(sec * 30) + 8;
+    const v = shots[i].map(([clip, st, rate, , o]) => [clip, { startFrom: Math.round(st * 30), rate, zoom: [1.02, 1.08], ...(o ?? {}) }] as V);
+    scs.push({ d, v, vo: `${id}_vo${i + 1}` });
+    caps.push(chic(f, d, 1380, [W1(texts[i], 0, "italic")], 50)); f += d;
+  });
+  return mk(music, scs, caps);
+};
+const X = (c: string, st: number, rate = 1): Shot => [c, st, rate, 0];
+export const batch61: Record<string, ReelConfig> = pinkify({
+  VoiceNight: vreel("vn1", "vm1", [[X("t_load", 4, 1.2)], [X("print_close", 1, 1), X("print_mint", 1, 1)], [X("p_mint_long", 8, 2.5)], [X("p_lineup", 0.5, 0.8)]],
+    ["Before bed, we load the color, press print, and turn off the light.", "All night it draws one thin line... then another one on top.", "About seven hundred layers later, it's morning.", "And there's a dog bowl on the table."]),
+  VoiceSpool: vreel("vn2", "vm2", [[X("spool", 0.2, 1)], [X("b_spools", 0, 1), X("b_spool_terra", 0.3, 1)], [X("print_wide", 0.5, 1.4), X("print_green", 0, 1)], [X("print_blue", 1, 1)], [X("n_nellie", 1.5, 0.9)], [X("dog2", 0.3, 1)]],
+    ["I used to be a spool.", "I sat on a shelf for weeks, next to a very smug pink one.", "Then someone picked me up, heated me to over two hundred degrees, and moved me around for hours.", "Rude.", "But now I have a name on me.", "And a dog who comes running."]),
+  VoiceFail: vreel("vn3", "vm3", [[X("print_green", 0, 1)], [X("print_close", 0.5, 1)], [X("print_wide", 2, 1)], [X("fail", 0.2, 0.9)], [X("fail", 2.8, 0.8), X("b_spools", 0, 1), X("p_mint_load", 6, 1.3)]],
+    ["This was going to be a dog bowl.", "The first layer was perfect.", "We even said it out loud: this one's going well.", "Never say that out loud.", "Same file, new spool, start again."]),
+  VoicePress: vreel("vn4", "vm4", [[X("t_load", 9, 1.1)], [X("print_close", 2, 1)], [X("p_cad_green", 0.5, 1.2), X("p_cad_blue", 2, 1.2), X("print_blue", 0.5, 1)], [X("p_mint_load", 9, 1)], [X("print_mint", 0.5, 0.8)]],
+    ["People ask: so you just press print?", "Yes.", "After we've drawn it, tested it, changed the angle, and printed it again.", "Then we press print.", "And then we stand there and watch the first layer anyway."]),
+  VoiceMossman: vreel("vn5", "vm5", [[["mn_2530", 0, 1, 0, { zoom: [1.0, 1.25], origin: "88% 80%" }]], [["mn_2525b", 3.4, 0.85, 0, ZP]], [X("w_8987", 0, 0.9)], [["mn_2525c", 1.6, 0.85, 0, ZP]], [X("n_workshop", 1, 1)]],
+    ["See this star, all the way down here?", "That's Mossman, Australia.", "Around fifteen thousand kilometers from our studio in Barcelona.", "We've never been there.", "But something we designed at this table has."]),
+  VoiceFile: vreel("vn6", "vm6", [[X("w_8984", 0, 1)], [X("p_cad_blue", 0.5, 1)], [X("print_green", 0, 1), X("t_load", 12, 1.3), X("print_blue2", 0.5, 1)], [X("n_green", 0.3, 0.9), X("n_trap", 0.5, 1)]],
+    ["Some of our bowls never go in a box.", "We send a file.", "Someone on the other side of the world picks a color, presses print, and goes to sleep.", "In the morning they have a bowl we designed... and we've never touched it."]),
+  VoiceClick: (() => {
+    const c = vreel("vn7", "vm7", [[X("print_green", 0.5, 1.2)], [X("print_mint", 1, 1.2)], [X("b_spools", 0, 1), X("p_lineup", 0.5, 1)], [["k_bp2", 0.24, 0.6, 0, {}]], [["k_bp2", 1.38, 1, 0, { snapAt: 0, zoom: [1.06, 1.12] }]]], 
+      ["This side took a night.", "This side took another one.", "Different colors, different spools, two separate prints.", "And then there's this one second...", "...that we never get tired of."]);
+    return c;
+  })(),
+  VoiceMap: vreel("vn8", "vm8", [[X("w_8983", 0, 1)], [X("print_close", 0.5, 1), X("kf_4573", 0.2, 1), X("ot_1243", 0.2, 1)], [X("w_8985", 0, 1), X("w_8986", 3, 1)], [["mn_2530", 0, 1, 0, { zoom: [1.0, 1.0] }]]],
+    ["On June first, this wall had an empty map on it.", "One printer, two kids, and one cocker spaniel who thinks she runs the place.", "We put up a star for every order.", "We're going to need a bigger map."]),
+  VoiceNightEs: vreel("vn9", "vm9", [[X("p_mint_load", 9, 1), X("print_blue2", 0.5, 1)], [X("print_green", 0.5, 1), X("print_blue", 1, 1)], [X("print_wide", 3, 2.2)], [X("n_nellie", 3, 0.9)]],
+    ["Antes de dormir, cargamos el color, le damos a imprimir y apagamos la luz.", "Toda la noche dibuja una l\u00ednea finita... y luego otra encima.", "Unas setecientas capas despu\u00e9s, ya es de d\u00eda.", "Y hay un comedero en la mesa."]),
+});
+
