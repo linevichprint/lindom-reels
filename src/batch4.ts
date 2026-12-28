@@ -3133,6 +3133,7 @@ export const batch58: Record<string, ReelConfig> = pinkify({
 // the white top seats at 9.2 s in fa_2649, the steel bowl drops at 2.24 s in fa_2652, finished on black fa_2651 / fa_2661. The base as a crown on the younger girl: fa_2559 (from behind only until 5.1 s,
 // her face shows after), fa_2563 (all from behind until 3 s, then dad in profile) ----
 const FZ = { zoom: [1.45, 1.5] as [number, number], origin: "42% 80%" }, FH = { zoom: [1.22, 1.26] as [number, number], origin: "45% 74%" }, FB = { zoom: [1.25, 1.32] as [number, number], origin: "45% 62%" };
+const FZ0 = { zoom: [1.0, 1.0] as [number, number] };
 const FA = {
   pull: ["fa_2555", 0.7, 1.6, 45, FZ] as Shot,
   top: (after: number): Shot => ["fa_2649", 6.8, 1.6, 45 + after, { ...FZ, snapAt: 45 }],
@@ -3153,4 +3154,6 @@ export const batch59: Record<string, ReelConfig> = pinkify({
   // the takes' own sound is mixed under the music (mix_real.py), so these shots run at 1x
   FaSounds: fast("fa7", [["fa_2555", 0.9, 1, 60, FZ], ["fa_2649", 8.2, 1, 60, { ...FZ, snapAt: 30 }], ["fa_2652", 1.24, 1, 60, { ...FH, snapAt: 30 }], FA.done],
     (n) => [one(0, 60, "crack.", "italic", 260, 96), one(60, 60, "stack.", "italic", 260, 96), one(120, 60, "clink.", "italic", 260, 96), one(180, n - 180, "dinner.", "italic", 260, 96)]),
+  FaEasy: fast("fe1", [["fa_2531", 3.3, 1.4, 36, FZ0], FA.pull, ["fa_2649", 1.4, 2.2, 36, FZ], FA.top(18), FA.steel(18), FA.done],
+    (n) => [chic(0, 72, 230, [W1("easy to print", 0), W1("(no AMS)", 0, "italic", true)], 78), chic(72, 99, 230, [W1("easy to assemble", 0), W1("(glue in)", 0, "italic", true)], 78), chic(171, n - 171, 230, [W1("easy to use", 0), W1("(steel bowl drops in)", 0, "italic", true)], 78)]),
 });
