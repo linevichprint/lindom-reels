@@ -3173,8 +3173,8 @@ export const batch60: Record<string, ReelConfig> = pinkify({
     caps.push(bottom(270, 60, "sunday: Amy checks it all", 64));
     return fast("ff3", L, () => caps);
   })(),
-  FamTools: fast("ff4", [["f_tools", 0, 1, 45], ["f_drawing", 0.3, 1, 45], ["qc_new", 0.5, 0.8, 60], ["prn_1017", 3.4, 1, 45], ["pf_2579", 0.2, 1, 45], ["kf_4573", 6.8, 1, 45]],
-    (n) => [one(0, 45, "tools.", "italic", 230, 100), one(45, 45, "inspiration.", "italic", 230, 92), bottom(90, 60, "quality control.", 84), one(150, 45, "work.", "italic", 230, 100), one(195, n - 195, "family.", "italic", 230, 100)]),
+  FamTools: fast("ff4", [["f_tools", 0, 1, 45], ["f_drawing", 0.3, 1, 45], ["qc_new", 0.5, 0.8, 60], ["prn_1017", 3.4, 1, 45], ["pf_2579", 0.2, 1, 60], ["kf_4573", 6.8, 1, 75]],
+    (n) => [one(0, 45, "tools.", "italic", 230, 100), one(45, 45, "inspiration.", "italic", 230, 92), bottom(90, 60, "quality control.", 84), one(150, 45, "work.", "italic", 230, 100), chic(195, n - 195, 230, [W1("this is what we mean", 0), W1("when we say", 0), W1("\u201ca family studio\u201d", 0, "italic", true)], 70)]),
 });
 
 // ---- Batch 61: voiced reels (Kokoro am_michael 1.1x; the Spanish one is macOS Eddy es_ES), one sentence per scene with process footage matched to the words; subtitles at the bottom ----
