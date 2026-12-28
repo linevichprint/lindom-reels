@@ -19,6 +19,7 @@ const P: Record<string, { top: number; size: number; inline?: boolean }> = {
 
 // seconds of footage in the short clips (longer ones never run out in a scene)
 const LEN: Record<string, number> = {
+  fa_2531: 16.7, fa_2532: 8.5, fa_2555: 5.5, fa_2649: 11.6, fa_2650: 3.9, fa_2651: 12.1, fa_2652: 9, fa_2661: 6.1, fa_2559: 6.2, fa_2563: 8.3,
   d_tongue: 2.6, d_kayak: 2.3, d_kayak2: 1.4, d_rocks: 1.9, d_hill: 2.4, d_lake: 3.2, d_studio: 5.2, d_marina: 5, d_grass: 5.2, d_balcony: 5, d_swim: 5, d_sofa: 6.5,
   dog: 5, dog2: 3.1, name: 5, z_orange: 2.4, z_blue: 2.4, z_green: 2.4, z_pink: 2.4, z_mint: 2.4, b_coffee: 1.3, b_spools: 1.7, b_spool_terra: 4.7, spool: 4.45,
   t_blue1: 14.4, t_blue2: 10.7, t_blue3: 11.6, t_bluepull: 8.6, t_sup1: 12.4, t_sup3: 11, t_purple: 2.3, t_purplepull: 18.8, t_arch1: 7.3, t_arch2: 27.4, t_arch3: 4.5,
@@ -3126,4 +3127,30 @@ export const batch58: Record<string, ReelConfig> = pinkify({
     const singles: Shot[] = [["z_mint", 0.2, 1, 42], ["rv_1065", 1.1, 1, 48], ["pk_9369", 2.6, 1, 48]];
     return fast("bk1", [...joins, ...singles], () => []);
   })(),
+});
+
+// ---- Batch 59: Facet (single bowl: faceted pink base with a zigzag rim, white top with a paw, steel bowl; fa_*). Printing fa_2531 / fa_2532, the base off the plate fa_2555 (plate crack 1.16 s),
+// the white top seats at 9.2 s in fa_2649, the steel bowl drops at 2.24 s in fa_2652, finished on black fa_2651 / fa_2661. The base as a crown on the younger girl: fa_2559 (from behind only until 5.1 s,
+// her face shows after), fa_2563 (all from behind until 3 s, then dad in profile) ----
+const FZ = { zoom: [1.45, 1.5] as [number, number], origin: "42% 80%" }, FH = { zoom: [1.22, 1.26] as [number, number], origin: "45% 74%" }, FB = { zoom: [1.25, 1.32] as [number, number], origin: "45% 62%" };
+const FA = {
+  pull: ["fa_2555", 0.7, 1.6, 45, FZ] as Shot,
+  top: (after: number): Shot => ["fa_2649", 6.8, 1.6, 45 + after, { ...FZ, snapAt: 45 }],
+  steel: (after: number): Shot => ["fa_2652", 1.34, 0.9, 30 + after, { ...FH, snapAt: 30 }],
+  done: ["fa_2661", 4.4, 0.65, 75] as Shot,
+};
+const faCrown = (music: string, l: [string, string][]) => fast(music, [["fa_2559", 2.6, 1, 75, { y: 60, zoom: [1.08, 1.1] }], ["fa_2563", 0.2, 1, 45, { zoom: [1.5, 1.6], origin: "10% 45%" }], FA.top(30), FA.steel(30), FA.done],
+  (n) => [[0, 120, 110], [120, 135, 230], [n - 75, 75, 230]].map(([f, d, top], i) => chic(f, d, top, [W1(l[i][0], 0), W1(l[i][1], i ? 8 : 0, "italic", true)], 66)));
+export const batch59: Record<string, ReelConfig> = pinkify({
+  FaCrown: faCrown("fa1", [["she thinks", "it's a crown"], ["we think", "it's a bowl"], ["the dog thinks", "it's dinner"]]),
+  FaCrownEs: faCrown("fa2", [["ella cree que es", "una corona"], ["nosotros, que es", "un comedero"], ["el perro, que es", "la cena"]]),
+  FaSteps: fast("fa3", [["fa_2531", 3.3, 1.4, 45], FA.pull, FA.top(30), FA.steel(30), FA.done],
+    (n) => ([[0, 90, "pink", "goes first"], [90, 75, "white", "goes on top"], [165, 60, "steel", "goes in"], [225, n - 225, "dinner", "goes here"]] as [number, number, string, string][]).map(([f, d, a, b]) => chic(f, d, 230, [W1(a, 0, "italic"), W1(b, 0)], 78))),
+  FaBeforeAfter: beforeAfter("fa4", ["fa_2532", 0.3, 1, 90], ["fa_2651", 4.6, 0.8, 105, FB], [[W1("before.", 0, "bold")], [W1("after.", 0, "bold")]], 260),
+  FaSteel: fast("fa5", [["fa_2661", 2, 0.65, 60], FA.steel(45), ["fa_2651", 4.8, 0.8, 75, FB]],
+    (n) => [chic(0, 60, 230, [W1("yes,", 0), W1("it's 3D printed", 0, "italic", true)], 76), chic(60, n - 60, 230, [W1("but the bowl", 0), W1("is steel", 0, "italic", true)], 76), one(135, n - 135, "food and water only touch the steel", "serif", 1460, 46)]),
+  FaNoAms: fast("fa6", [["fa_2532", 1, 1.6, 45], FA.pull, FA.top(30), ["fa_2652", 3.1, 0.9, 75, FH]], (n) => [persist(n, "two colours.", "no AMS.", 230, 90)]),
+  // the takes' own sound is mixed under the music (mix_real.py), so these shots run at 1x
+  FaSounds: fast("fa7", [["fa_2555", 0.9, 1, 60, FZ], ["fa_2649", 8.2, 1, 60, { ...FZ, snapAt: 30 }], ["fa_2652", 1.24, 1, 60, { ...FH, snapAt: 30 }], FA.done],
+    (n) => [one(0, 60, "crack.", "italic", 260, 96), one(60, 60, "stack.", "italic", 260, 96), one(120, 60, "clink.", "italic", 260, 96), one(180, n - 180, "dinner.", "italic", 260, 96)]),
 });
