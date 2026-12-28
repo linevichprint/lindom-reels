@@ -3136,7 +3136,7 @@ export const batch58: Record<string, ReelConfig> = pinkify({
 const FZ = { zoom: [1.45, 1.5] as [number, number], origin: "42% 80%" }, FH = { zoom: [1.22, 1.26] as [number, number], origin: "45% 74%" }, FB = { zoom: [1.25, 1.32] as [number, number], origin: "45% 62%" };
 const FZ0 = { zoom: [1.0, 1.0] as [number, number] };
 const FA = {
-  pull: ["fa_2555", 0.7, 1.6, 45, FZ] as Shot,
+  pull: ["fa_2649", 3.5, 1, 45, FZ] as Shot, // the pink base comes off the plate (fa_2649, 3.5-5 s)
   top: (after: number): Shot => ["fa_2649", 6.8, 1.6, 45 + after, { ...FZ, snapAt: 45 }],
   steel: (after: number): Shot => ["fa_2652", 1.34, 0.9, 30 + after, { ...FH, snapAt: 30 }],
   done: ["fa_2661", 4.4, 0.65, 75] as Shot,
@@ -3153,9 +3153,9 @@ export const batch59: Record<string, ReelConfig> = pinkify({
     (n) => [chic(0, 60, 230, [W1("yes,", 0), W1("it's 3D printed", 0, "italic", true)], 76), chic(60, n - 60, 230, [W1("but the bowl", 0), W1("is steel", 0, "italic", true)], 76), one(135, n - 135, "food and water only touch the steel", "serif", 1460, 46)]),
   FaNoAms: fast("fa6", [["fa_2532", 1, 1.6, 45], FA.pull, FA.top(30), ["fa_2652", 3.1, 0.9, 75, FH]], (n) => [persist(n, "two colours.", "no AMS.", 230, 90)]),
   // the takes' own sound is mixed under the music (mix_real.py), so these shots run at 1x
-  FaSounds: fast("fa7", [["fa_2555", 0.9, 1, 60, FZ], ["fa_2649", 8.2, 1, 60, { ...FZ, snapAt: 30 }], ["fa_2652", 1.24, 1, 60, { ...FH, snapAt: 30 }], FA.done],
+  FaSounds: fast("fa7", [["fa_2649", 3.5, 1, 60, FZ], ["fa_2649", 8.2, 1, 60, { ...FZ, snapAt: 30 }], ["fa_2652", 1.24, 1, 60, { ...FH, snapAt: 30 }], FA.done],
     (n) => [one(0, 60, "crack.", "italic", 260, 96), one(60, 60, "stack.", "italic", 260, 96), one(120, 60, "clink.", "italic", 260, 96), one(180, n - 180, "dinner.", "italic", 260, 96)]),
-  FaEasy: fast("fe1", [["fa_2531", 3.3, 1.4, 36, FZ0], FA.pull, ["fa_2649", 1.4, 2.2, 36, FZ], FA.top(18), FA.steel(18), FA.done],
+  FaEasy: fast("fe1", [["fa_2531", 3.3, 1.4, 36, FZ0], FA.pull, FA.top(54), FA.steel(18), FA.done],
     (n) => [chic(0, 72, 230, [W1("easy to print", 0), W1("(no AMS)", 0, "italic", true)], 78), chic(72, 99, 230, [W1("easy to assemble", 0), W1("(glue in)", 0, "italic", true)], 78), chic(171, n - 171, 230, [W1("easy to use", 0), W1("(steel bowl drops in)", 0, "italic", true)], 78)]),
 });
 
