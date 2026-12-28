@@ -3161,10 +3161,10 @@ export const batch59: Record<string, ReelConfig> = pinkify({
 // ---- Batch 60: family studio reels from the process folder: kf_4573/4574/4576/4581 (the kids sort printed pieces, dad at the printers; backs, hair and hands only;
 // kf_4581 4.2-6.8 s skipped: dad's face turns), prn_1015-1018 (safe windows as in batch 55), f_tools (pegboard), f_drawing (kids' drawing), qc_new (quality assistant) ----
 export const batch60: Record<string, ReelConfig> = pinkify({
-  FamHelpers: fast("ff1", [["pf_2568", 0.3, 1, 54], ["kf_4581", 0.2, 1, 45], ["kf_4573", 0.2, 1, 60], ["pf_2569", 1, 1, 54], ["kf_4576", 8, 1, 60], ["kf_4573", 6.8, 1, 54], ["kf_4581", 7.2, 1, 45]],
-    (n) => [chic(0, 213, 230, [W1("our little", 0), W1("helpers", 0, "italic", true)], 92), chic(213, 114, 230, [W1("sorting", 0), W1("the prints", 0, "italic", true)], 84), chic(327, n - 327, 230, [W1("Saturday", 0), W1("shift", 0, "italic", true)], 92)]),
-  FamPov: fast("ff2", [["prn_1015", 0.2, 1, 54], ["prn_1016", 0.2, 1, 54], ["pf_2569", 2, 1, 54], ["prn_1018", 0.2, 1, 60], ["kf_4574", 5.5, 1, 60], ["pf_2580", 0.5, 1, 54], ["kf_4576", 8, 1, 60]],
-    (n) => [chic(0, 108, 230, [W1("POV:", 0), W1("your family is your team", 0, "italic", true)], 80), one(108, 114, "dad runs the printers", "italic", 230, 72), one(222, 114, "the kids run quality control", "italic", 230, 66), one(336, n - 336, "small family studio", "italic", 230, 78)]),
+  FamHelpers: fast("ff1", [["pf_2568", 0.3, 1, 54], ["kf_4581", 0.2, 1, 45], ["kf_4573", 0.2, 1, 60], ["pf_2569", 1, 1, 54], ["fa_2559", 2.6, 1, 54, { y: 60, zoom: [1.08, 1.1] }], ["kf_4576", 8, 1, 60], ["kf_4573", 6.8, 1, 54], ["kf_4581", 7.2, 1, 45]],
+    (n) => [chic(0, 267, 230, [W1("our little", 0), W1("helpers", 0, "italic", true)], 92), chic(267, 114, 230, [W1("sorting", 0), W1("the prints", 0, "italic", true)], 84), chic(381, n - 381, 230, [W1("Saturday", 0), W1("shift", 0, "italic", true)], 92)]),
+  FamPov: fast("ff2", [["prn_1015", 0.2, 1, 54], ["prn_1016", 0.2, 1, 54], ["pf_2569", 2, 1, 54], ["prn_1018", 0.2, 1, 60], ["fa_2559", 2.6, 1, 60, { y: 60, zoom: [1.08, 1.1] }], ["kf_4574", 5.5, 1, 60], ["pf_2580", 0.5, 1, 54], ["kf_4576", 8, 1, 60]],
+    (n) => [chic(0, 108, 230, [W1("POV:", 0), W1("your family is your team", 0, "italic", true)], 80), one(108, 114, "dad runs the printers", "italic", 230, 72), one(222, 174, "the kids run quality control", "italic", 230, 66), one(396, n - 396, "small family studio", "italic", 230, 78)]),
   FamWeek: (() => {
     const days: [string, string, Shot][] = [["monday", "we print", D(PR.close, 45)], ["tuesday", "we pull", ["p_green_peel", 3, 1.6, 45]], ["wednesday", "we assemble", ["c_green", 0.3, 1, 45]],
       ["thursday", "we pack", ["li_6476", 3.4, 3, 45]], ["friday", "dad", ["pf_2569", 2, 1, 45]], ["saturday", "the kids sort", ["kf_4573", 6.8, 1, 45]]];
@@ -3173,9 +3173,9 @@ export const batch60: Record<string, ReelConfig> = pinkify({
     caps.push(bottom(270, 60, "sunday: Amy checks it all", 64));
     return fast("ff3", L, () => caps);
   })(),
-  FamMean: fast("ff5", [["pf_2568", 0.3, 1, 54], ["kf_4581", 0.2, 1, 45], ["pf_2569", 3, 1, 54], ["kf_4573", 0.2, 1, 54], ["kf_4574", 5.5, 1, 54], ["pf_2580", 0.5, 1, 45], ["kf_4576", 8, 1, 54], ["pf_2579", 0.2, 1, 60]],
+  FamMean: fast("ff5", [["pf_2568", 0.3, 1, 54], ["kf_4581", 0.2, 1, 45], ["pf_2569", 3, 1, 54], ["kf_4573", 0.2, 1, 54], ["fa_2559", 2.6, 1, 54, { y: 60, zoom: [1.08, 1.1] }], ["kf_4574", 5.5, 1, 54], ["pf_2580", 0.5, 1, 45], ["kf_4576", 8, 1, 54], ["pf_2579", 0.2, 1, 60]],
     (n) => [chic(0, n, 230, [W1("this is what we mean", 0), W1("when we say", 0), W1("\u201ca small family studio\u201d", 0, "italic", true)], 70)]),
-  FamTools: fast("ff4", [["f_tools", 0, 1, 45], ["f_drawing", 0.3, 1, 45], ["qc_new", 0.5, 0.8, 60], ["prn_1017", 3.4, 1, 45], ["pf_2579", 0.2, 1, 60], ["kf_4573", 6.8, 1, 75]],
+  FamTools: fast("ff4", [["f_tools", 0, 1, 45], ["f_drawing", 0.3, 1, 45], ["qc_new", 0.5, 0.8, 60], ["prn_1017", 3.4, 1, 45], ["fa_2563", 0.2, 1, 45, { zoom: [1.5, 1.6], origin: "10% 45%" }], ["pf_2579", 0.2, 1, 60], ["kf_4573", 6.8, 1, 75]],
     (n) => [one(0, 45, "tools.", "italic", 230, 100), one(45, 45, "inspiration.", "italic", 230, 92), bottom(90, 60, "quality control.", 84), one(150, 45, "work.", "italic", 230, 100), chic(195, n - 195, 230, [W1("this is what we mean", 0), W1("when we say", 0), W1("\u201ca family studio\u201d", 0, "italic", true)], 70)]),
 });
 
