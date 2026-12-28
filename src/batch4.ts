@@ -2950,18 +2950,19 @@ export const batch53: Record<string, ReelConfig> = pinkify({
 // Each: printing, the part comes off the plate, the finished bowl on the black wall (last shot of a bowl is always on black) ----
 export const batch54: Record<string, ReelConfig> = pinkify({
   SingleBowls: (() => {
+    // 7 bowls x (print 14 + off the plate 18 + finished 32 frames) = 448 frames, under 15 s
     const list: Shot[] = [
-      ["print_mint", 1, 1.6, 45], ["p_mint_remove", 1, 1.6, 42], ["n_mint2", 3.5, 1, 63],
-      ["p_yellow", 6, 1.6, 45], ["p_yellow_remove", 4, 1.6, 42], ["b_yp2", 0.5, 1, 63],
-      ["rv_1045", 2.1, 1.6, 45], ["rv_1048", 0.3, 1, 66],
-      ["pk_9362", 12.5, 1.4, 45], ["pk_9366", 4.4, 1.4, 42], ["pk_9369", 4.0, 1, 63],
-      ["hc_9669", 5.5, 1.8, 45], ["hc_9699", 6.6, 1.4, 42], ["hc_9714", 2.0, 1, 75],
-      ["fa_2531", 3.3, 1.6, 45, { zoom: [1.0, 1.0] }], ["fa_2649", 3.5, 1.4, 42, { zoom: [1.45, 1.5], origin: "42% 80%" }], ["fa_2661", 4.4, 0.65, 66],
-      ["wv_2669", 10, 1.3, 45], ["wv_2673", 4.6, 1.4, 42], ["wv_2674", 8.0, 0.7, 66],
+      ["print_mint", 1, 4.5, 14], ["p_mint_remove", 1, 3.5, 18], ["n_mint2", 3.5, 1, 32],
+      ["p_yellow", 6, 4.5, 14], ["p_yellow_remove", 4, 3.5, 18], ["b_yp2", 0.5, 1, 32],
+      ["rv_1045", 2.1, 4.5, 14], ["rv_1048", 0.3, 1.8, 50],
+      ["pk_9362", 12.5, 4, 14], ["pk_9366", 4.4, 3.2, 18], ["pk_9369", 4.0, 1, 32],
+      ["hc_9669", 5.5, 5, 14], ["hc_9699", 6.6, 3.2, 18], ["hc_9714", 2.0, 1, 32],
+      ["fa_2531", 3.3, 4.5, 14, { zoom: [1.0, 1.0] }], ["fa_2649", 3.5, 3.2, 18, { zoom: [1.45, 1.5], origin: "42% 80%" }], ["fa_2661", 4.4, 0.65, 32],
+      ["wv_2669", 10, 3.6, 14], ["wv_2673", 4.6, 3.2, 18], ["wv_2674", 8.0, 0.7, 32],
     ];
     const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"], [10, "Pumpkin"], [13, "Honeycomb"], [16, "Facet"], [19, "Wave"]];
-    let f = 0; const caps: any[] = [chic(0, 84, 300, [W1("print it for your dog", 0), W1("or for your shop", 0, "italic", true)], 76)];
-    list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) caps.push(one(f, x[3], nm[1], "italic", 300, 96)); f += x[3]; });
+    let f = 0; const caps: any[] = [chic(0, 45, 300, [W1("print it for your dog", 0), W1("or for your shop", 0, "italic", true)], 70)];
+    list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) { const st = i === 2 ? 48 : f; caps.push(one(st, f + x[3] - st, nm[1], "italic", 300, 96)); } f += x[3]; });
     return fast("sb1", list, () => caps);
   })(),
 });
