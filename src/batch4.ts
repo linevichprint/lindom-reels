@@ -19,6 +19,7 @@ const P: Record<string, { top: number; size: number; inline?: boolean }> = {
 
 // seconds of footage in the short clips (longer ones never run out in a scene)
 const LEN: Record<string, number> = {
+  wv_2669: 17.3, wv_2670: 6.1, wv_2672: 12.4, wv_2673: 23.9, wv_2674: 10.6, wv_2680: 7.9, wv_2681: 7.8, wv_2683: 2.9, wv_2684: 5.7,
   fa_2531: 16.7, fa_2532: 8.5, fa_2555: 5.5, fa_2649: 11.6, fa_2650: 3.9, fa_2651: 12.1, fa_2652: 9, fa_2661: 6.1, fa_2559: 6.2, fa_2563: 8.3,
   d_tongue: 2.6, d_kayak: 2.3, d_kayak2: 1.4, d_rocks: 1.9, d_hill: 2.4, d_lake: 3.2, d_studio: 5.2, d_marina: 5, d_grass: 5.2, d_balcony: 5, d_swim: 5, d_sofa: 6.5,
   dog: 5, dog2: 3.1, name: 5, z_orange: 2.4, z_blue: 2.4, z_green: 2.4, z_pink: 2.4, z_mint: 2.4, b_coffee: 1.3, b_spools: 1.7, b_spool_terra: 4.7, spool: 4.45,
@@ -3219,3 +3220,24 @@ export const batch61: Record<string, ReelConfig> = pinkify({
     ["Antes de dormir, cargamos el color, le damos a imprimir y apagamos la luz.", "Toda la noche dibuja una l\u00ednea finita... y luego otra encima.", "Unas setecientas capas despu\u00e9s, ya es de d\u00eda.", "Y hay un comedero en la mesa."]),
 });
 
+
+// ---- Batch 62: Wave single (wv_*; pink base + white top with a paw, wavy join, steel bowl). wv_2669 pink print (wide, zooms in 6.5-8 s), wv_2672 white print (zooms in 4-6.5 s), wv_2670 pink base lifted 3.3 s,
+// wv_2673 white pulled (crack 5.2 s), top seats on the base at 12.15 s, steel drops 21.65 s; wv_2674 in hand on black; wv_2680/2681/2683 next to Facet on black, wv_2684 pans from both bowls up to the map ----
+const WS = {
+  lift: (d: number): Shot => ["wv_2670", 3.0, 1.0, d],
+  join: (after: number): Shot => ["wv_2673", 10.9, 1.25, 30 + after, { snapAt: 30 }],
+};
+export const batch62: Record<string, ReelConfig> = pinkify({
+  WsCatch: fast("ws1", [["wv_2674", 6.3, 1, 45], WS.lift(45), ["wv_2672", 6.4, 1.4, 45], WS.join(30), ["wv_2680", 3.8, 0.6, 75]],
+    (n) => [chic(0, 45, 230, [W1("how to catch", 0), W1("a wave:", 0, "italic", true)], 92), chic(45, 45, 230, [W1("print", 0), W1("the bottom", 0, "italic", true)], 88), chic(90, 45, 230, [W1("print", 0), W1("the top", 0, "italic", true)], 88),
+      chic(135, 60, 230, [W1("let them", 0), W1("meet", 0, "italic", true)], 88), one(195, n - 195, "caught it.", "italic", 260, 96)]),
+  WsOneMore: fast("ws2", [["wv_2669", 6.3, 1.2, 60], ["wv_2672", 4.6, 1.2, 60], WS.join(45), ["wv_2674", 3.4, 0.8, 75]],
+    (n) => [chic(0, 60, 230, [W1("\u201cjust one more", 0), W1("print\u201d", 0, "italic", true)], 84), chic(60, 60, 230, [W1("ok,", 0), W1("two", 0, "italic")], 100), chic(120, 75, 230, [W1("well, now they", 0), W1("need each other", 0, "italic", true)], 78), one(195, n - 195, "good night.", "italic", 260, 96)]),
+  WsSea: fast("ws3", [["wv_2669", 10, 1.3, 45], WS.lift(45), WS.join(30), ["wv_2674", 8.0, 0.7, 90]], (n) => [chic(0, n, 230, [W1("tell me you live", 0), W1("by the sea", 0, undefined, true), W1("without telling me", 10, "italic", true)], 78)]),
+  WsSeaEs: fast("ws4", [["wv_2672", 6.4, 1.4, 45], WS.lift(45), WS.join(30), ["wv_2681", 4.8, 0.45, 90]], (n) => [chic(0, n, 230, [W1("dime que vives", 0), W1("cerca del mar", 0, undefined, true), W1("sin dec\u00edrmelo", 10, "italic", true)], 78)]),
+  WsPick: fast("ws5", [["wv_2681", 0, 0.7, 60], ["fa_2651", 4.75, 0.8, 60, FB], ["wv_2674", 8.0, 0.7, 60], ["wv_2681", 2.4, 0.5, 60], ["wv_2680", 3.8, 0.6, 60], ["wv_2683", 0.9, 0.75, 75]],
+    (n) => [chic(0, 60, 230, [W1("which bowl", 0), W1("is your dog?", 0, "italic", true)], 88), ...([["zigzag:", "zoomies at 11 pm"], ["wave:", "asleep by 9"], ["zigzag:", "barks at the TV"], ["wave:", "says hi to the burglar"]] as [string, string][]).map(([a, b], i) => chic(60 + i * 60, 60, 230, [W1(a, 0), W1(b, 0, "italic", true)], 74)),
+      chic(300, n - 300, 230, [W1("so...", 0), W1("which one?", 0, "italic", true)], 88)]),
+  WsMap: fast("ws6", [FA.top(15), WS.join(30), ["wv_2684", 0, 0.6, 60], ["wv_2684", 1.2, 1, 135]],
+    () => [chic(0, 120, 230, [W1("fresh off", 0), W1("the printer", 0, "italic", true)], 88), chic(120, 60, 230, [W1("where will they", 0), W1("land first?", 0, "italic", true)], 88)]),
+});
