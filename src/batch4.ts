@@ -2956,8 +2956,10 @@ export const batch54: Record<string, ReelConfig> = pinkify({
       ["rv_1045", 2.1, 1.6, 45], ["rv_1048", 0.3, 1, 66],
       ["pk_9362", 12.5, 1.4, 45], ["pk_9366", 4.4, 1.4, 42], ["pk_9369", 4.0, 1, 63],
       ["hc_9669", 5.5, 1.8, 45], ["hc_9699", 6.6, 1.4, 42], ["hc_9714", 2.0, 1, 75],
+      ["fa_2531", 3.3, 1.6, 45, { zoom: [1.0, 1.0] }], ["fa_2649", 3.5, 1.4, 42, { zoom: [1.45, 1.5], origin: "42% 80%" }], ["fa_2661", 4.4, 0.65, 66],
+      ["wv_2669", 10, 1.3, 45], ["wv_2673", 4.6, 1.4, 42], ["wv_2674", 8.0, 0.7, 66],
     ];
-    const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"], [10, "Pumpkin"], [13, "Honeycomb"]];
+    const names: [number, string][] = [[2, "Jam"], [5, "Teo"], [7, "Ravi"], [10, "Pumpkin"], [13, "Honeycomb"], [16, "Facet"], [19, "Wave"]];
     let f = 0; const caps: any[] = [chic(0, 84, 300, [W1("print it for your dog", 0), W1("or for your shop", 0, "italic", true)], 76)];
     list.forEach((x, i) => { const nm = names.find(([k]) => k === i); if (nm) caps.push(one(f, x[3], nm[1], "italic", 300, 96)); f += x[3]; });
     return fast("sb1", list, () => caps);
