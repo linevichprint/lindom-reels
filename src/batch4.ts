@@ -3186,15 +3186,22 @@ export const batch60: Record<string, ReelConfig> = pinkify({
 // ---- Batch 61: voiced reels (Kokoro am_michael 1.1x; the Spanish one is macOS Eddy es_ES), one sentence per scene with process footage matched to the words; subtitles at the bottom ----
 const VD: Record<string, number[]> = {
   vn1: [3.31, 3.57, 2.57, 1.81], vn2: [1.31, 3.58, 5.6, 0.64, 1.68, 1.49], vn3: [1.81, 1.59, 2.92, 1.52, 1.97], vn4: [2.03, 0.59, 4.11, 1.15, 2.91], vn5: [1.93, 1.5, 3.98, 1.18, 2.65],
-  vn6: [2.24, 1.03, 4.86, 3.71], vn7: [1.23, 1.47, 2.76, 1.63, 1.5], vn8: [3.01, 4.44, 1.84, 1.7], vn9: [4.41, 3.46, 2.64, 1.54],
+  vn6: [2.24, 1.03, 4.86, 3.71],
+  vf1: [1.52, 3.74, 0.77, 1.10, 1.78], vf2: [3.04, 2.14, 2.91, -2.0, 0.70], vf3: [1.95, 1.69, 1.78, 2.71, 1.14], vf4: [3.48, 0.93, 2.24, 1.45, 1.54, 1.75], vf5: [1.61, 3.08, 1.53, 2.18, 0.87],
+  vf6: [1.76, 1.0, 1.39, 2.08, 2.76], vf7: [1.88, 2.22, 1.52, 1.46, 3.16], vf8: [2.6, 2.5, 1.31, 1.32, 1.23],
+  ve1: [2.11, 2.08, 3.12, 1.37, 2.53], ve2: [1.09, 0.87, 3.49, 1.09, 1.44, 1.56], ve3: [2.92, 2.37, 2.30], ve4: [1.63, 1.38, 4.96, 2.62, 2.08], ve5: [5.11, 2.24, 1.33, 1.16, 2.28],
+  vs1: [1.68, 1.79, 1.54, 2.89, 2.80], vs2: [3.87, 1.60, 1.56, 2.79, 0.55, 0.90], vs3: [2.03, 1.60, 1.07, 1.87, 1.39, 0.89, 1.47], vs4: [2.35, 1.06, 1.38, 3.24, 0.63, 1.12],
+  vl1: [1.24, 1.43, 1.17, 4.94, 3.41, 1.06, 0.83], vl2: [2.33, 2.21, 1.27, 1.57, 1.81, 2.28, 1.51, 0.73], vl3: [2.64, 1.15, 1.66, 2.36, 1.09, 1.09], vn7: [1.23, 1.47, 2.76, 1.63, 1.5], vn8: [3.01, 4.44, 1.84, 1.7], vn9: [4.41, 3.46, 2.64, 1.54],
 };
 const vreel = (id: string, music: string, shots: Shot[][], texts: string[]) => {
-  let f = 0; const scs: Sc[] = []; const caps: any[] = [];
-  VD[id].forEach((sec, i) => {
+  let f = 0, k = 0; const scs: Sc[] = []; const caps: any[] = [];
+  VD[id].forEach((sec0, i) => {
+    const sil = sec0 < 0, sec = Math.abs(sec0);
     const d = Math.round(sec * 30) + 8;
     const v = shots[i].map(([clip, st, rate, , o]) => [clip, { startFrom: Math.round(st * 30), rate, zoom: [1.02, 1.08], ...(o ?? {}) }] as V);
-    scs.push({ d, v, vo: `${id}_vo${i + 1}` });
-    caps.push({ kind: "sub", from: f, dur: d, text: texts[i] }); f += d;
+    scs.push({ d, v, ...(sil ? {} : { vo: `${id}_vo${++k}` }) });
+    if (texts[i]) caps.push({ kind: "sub", from: f, dur: d, text: texts[i] });
+    f += d;
   });
   return mk(music, scs, caps);
 };
@@ -3221,6 +3228,51 @@ export const batch61: Record<string, ReelConfig> = pinkify({
     ["On June first, this wall had an empty map on it.", "One printer, two kids, and one cocker spaniel who thinks she runs the place.", "We put up a star for every order.", "We're going to need a bigger map."]),
   VoiceNightEs: vreel("vn9", "vm9", [[X("p_mint_load", 9, 1), X("print_blue2", 0.5, 1)], [X("print_green", 0.5, 1), X("print_blue", 1, 1)], [X("print_wide", 3, 2.2)], [X("n_nellie", 3, 0.9)]],
     ["Antes de dormir, cargamos el color, le damos a imprimir y apagamos la luz.", "Toda la noche dibuja una l\u00ednea finita... y luego otra encima.", "Unas setecientas capas despu\u00e9s, ya es de d\u00eda.", "Y hay un comedero en la mesa."]),
+});
+
+// ---- Batch 63: more voiced reels. vf* = Facet / Wave stories, ve* = how-to, vs* = share-with-a-friend, vl* = commercial licence. Negative seconds in VD = a silent scene (the take's own sound is mixed into the music) ----
+const FZV = { zoom: [1.45, 1.5] as [number, number], origin: "42% 80%" };
+export const batch63: Record<string, ReelConfig> = pinkify({
+  VoiceFaCrown: vreel("vf1", "mf1", [[X("fa_2531", 10, 1.5)], [X("fa_2531", 3.3, 1.6), ["fa_2649", 3.5, 1, 0, FZV]], [X("fa_2559", 1.7, 1)], [X("fa_2559", 3.2, 1)], [X("fa_2532", 3, 1)]],
+    ["We designed a dog bowl.", "We printed the base, took it off the plate, and put it down for one minute.", "One minute.", "Now it's a crown.", "We're going to need another base."]),
+  VoiceFaSound: vreel("vf2", "mf2", [[X("fa_2531", 12, 1)], [X("fa_2532", 2, 1)], [X("fa_2531", 14, 1.5), X("fa_2555", 0, 0.34)], [X("fa_2555", 0.55, 1)], [["fa_2649", 3.8, 1, 0, FZV]]],
+    ["There's a sound every 3D printing person knows.", "It's not the motors. It's not the fan.", "You wait for hours, you bend the plate a little, and...", "", "that one."]),
+  VoiceFaBoss: vreel("vf3", "mf3", [[X("hb_0374", 2, 1.5)], [X("hb_0395", 3, 1.2)], [X("d_sofa", 1.4, 0.8)], [X("hb_0399", 0.3, 1)], [X("ot_1243", 0.2, 1)]],
+    ["Our boss has never touched the printer.", "She doesn't know what a layer is.", "She sleeps through most of the work.", "But no bowl feels finished until she's had a look.", "Her name is Amy."]),
+  VoiceFaSteel: vreel("vf4", "mf4", [[X("fa_2531", 4, 1.2)], [X("fa_2532", 4, 1)], [["fa_2650", 0.3, 0.9, 0, { zoom: [1.3, 1.4], origin: "45% 70%" }]], [X("fa_2651", 0.5, 1)], [X("fa_2652", 1.34, 0.9)], [X("fa_2661", 4.4, 0.65)]],
+    ["People ask if a 3D printed bowl is safe to eat from.", "Fair question.", "So we don't ask the plastic to do that job.", "The print is the stand.", "The food goes in the steel.", "Everyone does what they're good at."]),
+  VoiceFaWhite: vreel("vf5", "mf5", [[X("wv_2672", 5, 1)], [X("fa_2531", 10, 1.5), X("print_mint", 3, 1), X("p_lineup", 3, 0.8)], [["fa_2649", 6.8, 1, 0, FZV]], [X("fa_2651", 0.3, 0.8)], [X("fa_2661", 4.4, 0.65)]],
+    ["Nobody picks white first.", "They pick pink. They pick mint. They pick the loud ones.", "And then they put white next to it...", "and suddenly the pink looks twice as pink.", "You're welcome."]),
+  VoiceFaFive: vreel("vf6", "mf6", [[X("fa_2532", 0, 0.8)], [X("fa_2532", 1.6, 0.8)], [X("fa_2532", 2.4, 0.8)], [X("fa_2532", 3.7, 0.8)], [X("fa_2532", 5.5, 0.8)]],
+    ["I'm just going to check the printer.", "That's what I said.", "That was twenty minutes ago.", "Nothing is wrong. Nothing needs me.", "It's just going round... and round... and round."]),
+  VoiceFaPair: vreel("vf7", "mf7", [[X("wv_2681", 0, 0.8)], [X("wv_2680", 1.5, 0.8)], [X("fa_2651", 0.3, 0.6)], [X("wv_2674", 8, 0.7)], [X("wv_2681", 4.5, 0.6)]],
+    ["These two came from the same table.", "Same white, same paw, same steel bowl.", "One came out all corners.", "The other one, all curves.", "If you have two dogs, you already know how this works."]),
+  VoiceFaEs: vreel("vf8", "mf8", [[X("ot_1243", 0.2, 1)], [X("fa_2531", 8, 1.5)], [["fa_2649", 7, 1, 0, FZV]], [X("fa_2652", 1.34, 0.9)], [X("fa_2661", 4.4, 0.65)]],
+    ["Mi perra no sabe qu\u00e9 es una impresora 3D.", "No sabe qu\u00e9 es una capa, ni un dise\u00f1o.", "Solo sabe una cosa:", "cuando suena el acero...", "es la hora de cenar."]),
+  VoiceTwoParts: vreel("ve1", "me1", [[X("wv_2669", 8, 1.3)], [X("wv_2672", 5, 1)], [X("wv_2670", 3, 1), X("wv_2672", 6.5, 1.2)], [X("wv_2673", 10.9, 1.1)], [X("wv_2674", 8, 0.7)]],
+    ["Why do we print this bowl in two parts?", "Because each part gets its own color.", "One spool at a time, no color changes halfway.", "Then the two halves meet...", "and the line between them is perfectly clean."]),
+  VoiceLetGo: vreel("ve2", "me2", [[X("fa_2531", 14, 1)], [X("fa_2555", 0, 0.5)], [X("fa_2649", 0, 0.7)], [X("fa_2649", 1, 0.6)], [X("fa_2555", 0, 0.45)], [X("fa_2555", 0.8, 1)]],
+    ["The print is done.", "Don't touch it.", "The plate is still warm, and the plastic is still holding on.", "Let it cool down.", "Then bend the plate a little...", "and it lets go by itself."]),
+  VoiceFirstLayer: vreel("ve3", "me3", [[X("print_green", 0, 0.8)], [X("print_wide", 3, 1)], [X("fail", 0.2, 1)]],
+    ["If you only watch one layer, watch the first one.", "If it sticks, you can go and live your life.", "If it doesn't, you're about to make spaghetti."]),
+  VoiceStl: vreel("ve4", "me4", [[X("p_cad_blue", 0.5, 1)], [X("p_cad_green", 0.5, 1)], [X("print_close", 0.5, 0.8), X("print_blue", 0, 1), X("print_wide", 3, 1.5)], [X("fa_2531", 10, 1.2)], [X("print_green", 0.5, 1), X("w_8984", 1, 1)]],
+    ["An STL is not a bowl.", "It's the shape of a bowl.", "You open it in a slicer, choose your settings, and your printer builds it line by line.", "So the same file can be pink in Barcelona...", "and green on the other side of the world."]),
+  VoiceWhySteel: vreel("ve5", "me5", [[X("print_close", 0.5, 0.7), ["wv_2672", 6.5, 0.8, 0, { zoom: [1.3, 1.4], origin: "50% 70%" }]], [X("fa_2661", 2, 0.65)], [X("fa_2652", 0, 1)], [X("fa_2652", 3.4, 0.9)], [X("fa_2650", 0.9, 0.8)]],
+    ["Printed plastic has tiny lines between the layers, and they're hard to clean properly.", "That's why the food never touches the print.", "The print holds the bowl.", "The bowl is steel.", "And the steel comes out, so you can wash it."]),
+  VoiceDict: vreel("vs1", "ms1", [[X("print_wide", 0, 1)], [X("print_green", 0, 1)], [X("print_blue", 0, 1)], [X("p_cad_blue", 1, 1)], [X("b_spools", 0, 1), X("spool", 0.1, 1)]],
+    ["3D printing dictionary.", "\u2018Five minutes left\u2019 means twenty.", "\u2018Last print today\u2019 means no.", "\u2018I\u2019ll just change one setting\u2019 means goodbye, weekend.", "And \u2018I don\u2019t need another spool\u2019... has never been true."]),
+  VoiceRules: vreel("vs2", "ms2", [[X("print_wide", 1, 1)], [X("print_close", 0.5, 1)], [X("fa_2531", 10, 1.5)], [X("p_lineup", 2, 0.8)], [X("wv_2674", 8, 0.7)], [X("n_mint2", 3.5, 1)]],
+    ["If you live with someone who has a 3D printer, here are the rules.", "Don't walk hard near the printer.", "Don't ask how long it takes.", "And when they hand you a small plastic thing and say \u2018look\u2019...", "look.", "And say wow."]),
+  VoiceStages: vreel("vs3", "ms3", [[X("print_wide", 3, 1)], [X("fail", 0.1, 0.55)], [X("fail", 0.9, 0.55)], [X("fail", 1.8, 0.55)], [X("fail", 2.8, 0.55)], [X("b_spools", 0, 1)], [X("print_green", 0, 1.2)]],
+    ["The five stages of a failed print.", "Denial: it'll fix itself.", "Anger: who touched it?", "Bargaining: maybe I can glue it.", "Sadness: six hours.", "Acceptance:", "...same file, start again."]),
+  VoiceGift: vreel("vs4", "ms4", [[X("print_close", 0.5, 1)], [X("print_blue", 0.3, 1)], [X("print_green", 0.3, 1)], [X("n_workshop", 1, 0.9)], [X("p_lineup", 0.5, 1)], [X("n_mint2", 3.5, 1)]],
+    ["Never tell people you have a 3D printer.", "First it's a hook.", "Then it's a phone stand.", "Then your aunt sends you a photo and asks, \u2018can you make this?\u2019", "...Yes.", "Of course I can."]),
+  VoiceLicense: vreel("vl1", "ml1", [[X("p_cad_blue", 0.5, 1)], [X("p_lineup", 0.5, 1)], [X("p_cad_green", 1, 1)], [X("print_mint", 1, 1.5), X("n_mint2", 3, 1), X("d_tongue", 0, 1)], [X("p_lineup", 3, 0.8), X("wv_2681", 0, 0.8)], [X("p_cad_blue", 3, 1)], [X("wv_2674", 8, 0.7)]],
+    ["You bought an STL.", "Can you sell what you print?", "Not automatically.", "With our files, the personal license is included: print for yourself, for your dog.", "If you want to sell the prints, you add the commercial license.", "Two different things.", "Now you know."]),
+  VoiceLicense20: vreel("vl2", "ml2", [[X("p_lineup", 0.3, 1)], [X("n_mint2", 3.5, 1)], [X("b_yp2", 0.5, 1)], [X("rv_1048", 0.3, 1)], [X("pk_9369", 4, 1)], [X("hc_9714", 2, 1)], [X("fa_2661", 4.4, 0.65)], [X("wv_2674", 8, 0.7)]],
+    ["Our commercial license, in twenty seconds.", "Can you sell the bowls you print? Yes.", "How many? No limit.", "On any platform? Yes.", "Can you resell the file? No.", "Can you say you designed it? Also no.", "You get a signed PDF.", "That's it."]),
+  VoiceWeDraw: vreel("vl3", "ml3", [[X("w_8983", 0, 1)], [X("w_8985", 0, 1)], [X("print_green", 0.5, 1)], [X("print_blue", 0.5, 1), X("n_green", 0.3, 1)], [X("p_cad_green", 1, 1)], [X("n_mint", 0.3, 1)]],
+    ["Somewhere, someone is selling a bowl we designed.", "And we're happy about it.", "They have our commercial license.", "They picked the colors, they printed it, they packed it.", "We drew the lines.", "They made it real."]),
 });
 
 
