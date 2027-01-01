@@ -3296,3 +3296,83 @@ export const batch62: Record<string, ReelConfig> = pinkify({
   WsMap: fast("ws6", [FA.top(15), WS.join(30), ["wv_2684", 0, 0.6, 60], ["wv_2684", 1.2, 1, 135]],
     () => [chic(0, 120, 230, [W1("fresh off", 0), W1("the printer", 0, "italic", true)], 88), chic(120, 60, 230, [W1("where will they", 0), W1("land first?", 0, "italic", true)], 88)]),
 });
+
+// ---- Batch 64: New Year 2027. Ny* = no voice (caption at the top), Voice* (ny1-ny11) = voiced with a headline on top and subtitles below.
+// Never the yexplorer unboxing (unbox, spool, t_unpack, bb_0588). ----
+const nyr = (music: string, list: (Shot | Sc)[], a: string, b?: string, size = 76) =>
+  fast(music, list, (n) => [chic(0, n, 230, b ? [W1(a, 0), W1(b, 0, "italic", true)] : [W1(a, 0, "italic", true)], size)]);
+const HD = { zoom: [1.3, 1.45] as [number, number], origin: "60% 40%" };
+export const batch64: Record<string, ReelConfig> = pinkify({
+  NyOnlyOne: nyr("nm0", [["print_close", 0, 1, 48], ["print_mint", 2, 1.2, 48], ["print_green", 0, 1, 48], ["print_blue", 0, 1, 48], ["print_wide", 2, 1, 48], ["print_mint", 6, 1, 48]], "the only one working", "on january 1", 74),
+  NyNewSpool: nyr("nm1", [["t_load", 4, 1.2, 54], ["p_mint_load", 9, 1, 54], ["b_spools", 0, 1, 45], ["bb_0591", 0.3, 1, 45], ["print_mint", 0, 1, 60]], "starting the new year", "with a new spool", 74),
+  NyCleanTable: nyr("nm2", [["as_6831", 5.5, 1, 54], ["n_workshop", 0.3, 1, 54], ["t_bluepull", 6.5, 1, 45], ["p_mint_remove", 6.5, 1, 45], ["print_close", 0, 1, 60]], "starting the new year with", "a clean printer table", 66),
+  Ny1Hangover: nyr("ny_1", [["print_wide", 3, 1, 60], ["print_close", 0.5, 1, 60], ["print_mint", 4, 1, 60], ["print_blue", 0, 1, 60]], "the only one in this house", "without a hangover", 64),
+  Ny2Fireworks: nyr("ny_2", [["print_blue2", 0, 1, 60], ["print_wide", 0, 1, 60], ["print_green", 0, 1, 60], ["print_blue2", 1.5, 1, 45]], "he didn't even stop", "for the fireworks", 70),
+  Ny3Layer: nyr("ny_3", [["print_close", 1, 1, 54, HD], ["print_blue", 0, 1, 54, HD], ["print_mint", 5, 1, 54, HD], ["print_green", 0.5, 1, 54, HD]], "everyone: resting.", "him: layer 214", 74),
+  Ny4FirstLayer: nyr("ny_4", [["print_mint", 0, 1, 60], ["print_close", 0, 1, 60], ["print_green", 0, 1, 60]], "first layer", "of 2027", 90),
+  Ny5Crack: nyr("ny_5", [["fa_2649", 3.5, 1, 60, FZ], ["fa_2555", 0.55, 1, 60], ["fa_2661", 4.4, 0.65, 60]], "first \u201ccrack\u201d", "of 2027", 90),
+  Ny6Click: nyr("ny_6", [JF("k_pink", 2.55, { after: 30 }), JF("k_bp2", 1.38, { after: 30 }), JF("br_9574", 0.95, { after: 45 })], "first \u201cclick\u201d", "of 2027", 90),
+  Ny7Party: nyr("ny_7", [["print_blue2", 0, 1, 150], ["print_wide", 0, 1, 150]], "our new year's party", undefined, 84),
+  Ny8Perfect: nyr("ny_8", [["print_mint", 0, 1, 60], ["print_close", 0, 1, 60], ["print_green", 0, 1, 60], ["print_mint", 5.5, 1, 60]], "starting the new year with", "a perfect first layer", 66),
+  Ny9Plate: nyr("ny_9", [["as_6831", 6, 1, 54], ["t_bluepull", 6.5, 1, 45], ["bb_0591", 0.3, 1, 54], ["b_spools", 0, 1, 45], ["p_mint_load", 10, 1, 45]], "starting the new year with", "an empty plate and a full spool", 52),
+  Ny10Colour: nyr("ny_10", [["bb_0591", 0.3, 1, 48], ["b_spools", 0, 1, 42], ["p_mint_load", 10, 1, 48], ["hb_0399", 7, 1, 48], ["p_lineup", 3.5, 1, 48]], "starting the new year with", "a color we can't explain", 64),
+  Ny11OneSmall: nyr("ny_11", [["bb_0617", 3, 1, 60], ["bb_0598", 6, 1, 60], ["bb_6282", 2, 1, 60], ["bb_0617", 14, 1, 60]], "starting the new year with", "\u201cjust one small print\u201d", 64),
+  Ny12Spaghetti: nyr("ny_12", [["print_close", 0, 1, 45], ["print_green", 0, 1, 45], ["fail", 0, 0.95, 100]], "starting the new year with", "spaghetti. not the food", 64),
+  Ny13Boss: nyr("ny_13", [["ot_1243", 0.2, 1, 60], ["d_sofa", 1.4, 0.8, 60], ["hb_0399", 7, 1, 45], ["n_amy_rot", 0.5, 1, 45]], "starting the new year", "with the same boss", 74),
+  Ny14Minutes: nyr("ny_14", [["t_load", 4, 1, 60, { zoom: [2.2, 2.2], origin: "25% 82%" }], ["print_close", 2, 1, 60], ["print_mint", 3, 1, 60], ["print_blue", 0, 1, 60]], "new year, same", "5 minutes left", 84),
+  Ny15Same: nyr("ny_15", [["p_mint_load", 9, 1, 45], ["print_mint", 3, 1, 45], ["n_workshop", 3.5, 1, 45], ["as_6831", 2.4, 1, 45]], "new year, new spool,", "same printer, same studio", 64),
+  Ny16Watch: nyr("ny_16", [["t_load", 8, 1, 60], ["print_mint", 0, 1, 60], ["print_close", 0, 1, 60]], "new year,", "same me watching the first layer", 60),
+  Ny17Breath: nyr("ny_17", [JF("k_pink", 2.55, { slow: true, after: 30 }), JF("k_bp2", 1.38, { slow: true, after: 30 })], "2027 and I still hold", "my breath for this part", 66),
+  Ny18Clog: nyr("ny_18", [["print_close", 2, 1, 48], ["print_blue", 0, 1, 48], ["print_mint", 3, 1, 48], ["print_green", 0, 1, 48]], "his only resolution:", "don't clog", 84),
+  Ny19Layers: nyr("ny_19", [["print_mint", 7, 1, 54], ["print_wide", 3, 1, 54], ["print_close", 0, 1, 54, HD], ["print_blue", 1, 1, 54]], "he doesn't have goals.", "he has layers", 72),
+  Ny20Complaints: fast("ny_20", [["print_wide", 0, 1, 45], ["print_close", 3, 1, 45], ["print_mint", 6, 1, 45], ["fail", 0.2, 1, 100]],
+    (n) => [one(0, 45, "no holidays.", "italic", 230, 84), one(45, 45, "no weekends.", "italic", 230, 84), one(90, 45, "no complaints.", "italic", 230, 84), chic(135, n - 135, 230, [W1("ok,", 0), W1("some complaints", 0, "italic", true)], 80)]),
+  Ny21Es: nyr("ny_21", [["print_close", 0.5, 1, 54], ["print_mint", 1, 1, 54], ["print_green", 0, 1, 54], ["print_wide", 3, 1, 54], ["print_blue", 0, 1, 45]], "el \u00fanico que trabaja", "el 1 de enero", 74),
+  Ny22Es: nyr("ny_22", [["t_load", 4, 1.2, 54], ["p_mint_load", 9, 1, 54], ["bb_0591", 0.3, 1, 45], ["b_spools", 0, 1, 45], ["print_mint", 0, 1, 60]], "empezando el a\u00f1o", "con bobina nueva", 76),
+  // no voice
+  NyInOut: fast("ny_in", [["p_lineup", 0.3, 1, 60], ["hb_0399", 7, 1, 60], ["t_long", 0.3, 1, 60], ["bb_0591", 0.3, 1, 60]],
+    () => [["out:", "beige bowls"], ["in:", "this pink"], ["out:", "40 open spools"], ["in:", "41 open spools"]].map(([a, b], i) => chic(i * 60, 60, 230, [W1(a, 0), W1(b, 0, "italic", true)], 84))),
+  NyCountdown: fast("ny_cd", [["t_bluepull", 1.5, 1, 30], ["p_green_peel", 3, 1, 30], ["as_6831", 2.4, 1, 30], ["p_mint_remove", 1, 1, 30], ["t_purplepull", 5, 1, 30], JF("k_pink", 2.55, { after: 75, label: "2027" })],
+    (n) => [...[5, 4, 3, 2, 1].map((x, i) => chic(i * 30, 30, 300, [W1(String(x), 0, "italic", true)], 190)), chic(165, n - 165, 230, [W1("2027", 0, "italic", true)], 150)]),
+  NyColour: nyr("ny_col", [["fa_2531", 3.3, 1.4, 54, FZ0], ["hb_0374", 4, 4, 45], ["hb_0399", 7, 1, 54], ["hc_9714", 2, 1, 45], ["fa_2661", 4.4, 0.65, 60]], "color of the year", "2027", 88),
+  NyLoop: fast("ny_loop", [0, 1, 2, 3, 4].map((): Shot => ["wv_2673", 11.0, 1, 60, { snapAt: 35, zoom: [1.05, 1.05] }]),
+    (n) => [chic(0, 150, 230, [W1("you can leave", 0), W1("after one.", 0, "italic", true)], 84), chic(150, n - 150, 230, [W1("(you won't)", 0, "italic", true)], 100)]),
+  NyGuess: fast("ny_gs", [["print_mint", 0, 1, 75], ["print_mint", 6, 1, 75], ["p_lineup", 6, 1, 75]],
+    (n) => [one(0, 75, "guess what it is", "italic", 230, 88), chic(75, 75, 230, [W1("hint:", 0), W1("it holds dinner", 0, "italic", true)], 78), one(150, n - 150, "a dog bowl.", "italic", 230, 96)]),
+  NySounds: fast("ny_snd", [["fa_2649", 3.5, 1, 75, FZ], ["hb_0399", 2.0, 1, 75, { snapAt: 15 }], ["fa_2652", 1.34, 1, 75, { ...FH, snapAt: 15 }]],
+    () => [chic(0, 225, 230, [W1("let 2027 bring", 0), W1("more sounds like this", 0, "italic", true)], 68)]),
+});
+
+Object.assign(VD, {
+  ny1: [3.37, 2.21, 1.60, 1.84, 1.36, 1.33], ny2: [3.57, 1.32, 1.54, 2.96, 2.82], ny3: [1.6, 1.73, 1.29, 1.6, 1.3, 1.03], ny4: [2.25, 1.26, 1.72, 1.11, 3.87, 1.47],
+  ny5: [5.05, 1.56, 2.00, 1.53, 1.69], ny6: [1.20, 1.50, 2.02, 1.46, 1.96, 0.92], ny7: [2.20, 2.59, 2.04, 3.73, 1.08], ny8: [2.34, 2.38, 1.60, 2.10, 1.94],
+  ny9: [1.36, 1.52, 1.16, 1.06, 0.80, 1.60, 2.54], ny10: [2.40, 1.01, 0.82, 2.82], ny11: [2.63, 1.60, 1.35, 2.60, 2.20, 1.03],
+});
+const vny = (id: string, music: string, shots: Shot[][], texts: string[], a: string, b: string) => {
+  const c = vreel(id, music, shots, texts);
+  return { ...c, captions: [chic(0, c.duration, 200, [W1(a, 0), W1(b, 0, "italic", true)], 62), ...c.captions] };
+};
+export const batch65: Record<string, ReelConfig> = pinkify({
+  VoiceNyResolutions: vny("ny1", "nv1", [[X("print_wide", 0.5, 1)], [X("b_spools", 0, 1), X("bb_0591", 0.3, 1)], [X("p_cad_green", 0.5, 1)], [X("bb_6282", 2, 1)], [X("print_blue2", 0, 1)], [X("fail", 0.2, 0.9)]],
+    ["My 3D printing resolutions for 2027.", "Finish one spool before opening another.", "Label my files properly.", "Stop printing things I don't need.", "...It's January first.", "I've already broken two."], "my 3D printing", "resolutions for 2027"),
+  VoiceNyFinal: vny("ny2", "nv2", [[X("p_cad_blue", 0.5, 1)], [X("p_cad_green", 0.5, 1)], [X("p_cad_blue2", 0.5, 1)], [X("p_cad_green", 5, 1)], [X("print_close", 0.5, 1), X("print_mint", 3, 1)]],
+    ["In 2027, I will name my files like an adult.", "No more 'bowl final'.", "No more 'bowl final two'.", "No more 'bowl final, really final, use this one'.", "...Anyway, this is 'bowl 2027 final'."], "2027 resolution:", "name files like an adult"),
+  VoiceNyMidnight: vny("ny3", "nv3", [[X("print_close", 1, 1)], [X("print_wide", 3, 1)], [X("print_blue", 0, 1)], [X("print_mint", 5, 1)], [["print_close", 3, 1, 0, HD]], [["k_pink", 2.0, 1, 0, { snapAt: 17, zoom: [1.04, 1.08] }]]],
+    ["Ten. Nine. Eight.", "Everyone is looking at the clock.", "I'm looking at the printer.", "Three. Two. One.", "...Layer two hundred.", "Happy New Year."], "midnight, seen by", "a 3D printing person"),
+  VoiceNyGift: vny("ny4", "nv4", [[X("p_mint_load", 9, 1)], [X("t_load", 4, 1.2)], [X("print_close", 0.5, 1)], [X("print_mint", 3, 1)], [X("print_green", 0, 1), X("print_blue", 0, 1)], [X("as_6831", 2.4, 1)]],
+    ["So you got a 3D printer for Christmas.", "Congratulations.", "This week you'll print a little boat.", "Next week, a hook.", "By February, you'll be explaining layer height to people who didn't ask.", "Welcome. We're all like this."], "so you got a printer", "for christmas"),
+  VoiceNyLiveWith: vny("ny5", "nv5", [[X("n_workshop", 0.5, 1)], [X("f_tools", 0, 1)], [X("b_spools", 0, 1), X("p_mint_load", 9, 1)], [X("fail", 0.2, 1)], [X("print_mint", 3, 1)]],
+    ["If someone in your house got a 3D printer this Christmas, here's your 2027.", "You will own many small hooks.", "You will hear the word 'filament' at dinner.", "And everything that breaks...", "will be: 'easy, I'll print one'."], "living with a printer:", "your 2027 forecast"),
+  VoicePrinterSpeaks: vny("ny6", "nv6", [[X("print_close", 1, 1)], [X("p_cad_green", 0.5, 1)], [X("print_mint", 2, 1)], [X("print_wide", 3, 1)], [X("print_blue2", 0, 1)], [X("bb_0591", 0.3, 1)]],
+    ["Hi. It's your printer.", "I saw your resolutions.", "Gym, sleep, less screen time. Lovely.", "You also wrote 'print less'.", "We both know that one's not happening.", "...Load the pink."], "a message from", "your printer"),
+  VoiceNyPredictions: vny("ny7", "nv7", [[X("print_wide", 0.5, 1)], [X("print_mint", 0, 1), X("p_mint_long", 8, 2.5)], [X("p_lineup", 0.5, 0.8)], [X("print_close", 0, 1)], [X("print_green", 0.5, 1)]],
+    ["My predictions for 2027.", "You will say 'five more minutes' to a six hour print.", "You will buy a color you already have.", "And one day, for no reason at all, the first layer will be perfect.", "Enjoy that day."], "my predictions", "for 2027"),
+  VoiceNyFirstPrint: vny("ny8", "nv8", [[X("t_load", 12, 1)], [X("t_load", 16, 1)], [X("b_spools", 0, 1), X("p_mint_load", 9, 1)], [X("print_mint", 0, 1)], [X("print_wide", 3, 1), X("bb_0617", 3, 1)]],
+    ["First print of the year? Do three things.", "Wash the plate with warm water and dish soap.", "Check your filament is dry.", "And watch the first layer until the end.", "Then go and enjoy the holidays."], "first print of the year:", "3 things to do"),
+  VoiceNyNewbie: vny("ny9", "nv9", [[X("print_wide", 0.5, 1)], [X("p_cad_blue", 0.5, 1)], [X("print_close", 3, 1)], [X("p_cad_green", 1, 1)], [X("print_green", 0, 1)], [X("as_6831", 2.4, 1)], [X("fail", 0.5, 1)]],
+    ["New printer, first week?", "Don't change twenty settings.", "Print something small.", "Change one thing.", "Print it again.", "That's how everyone learns.", "Slowly, and with a box of ugly little prints."], "new printer,", "first week"),
+  VoiceNyFirstPrintWhat: vny("ny10", "nv10", [[X("print_wide", 3, 1)], [X("print_close", 2, 1)], [X("print_blue", 0, 1)], [X("n_mint2", 3.5, 1), X("hb_0399", 7, 1)]],
+    ["What should you print first in 2027?", "Not the dragon.", "Not the boat.", "Print something for someone who'll use it every day."], "what to print", "first in 2027"),
+  VoiceNyFirstBowl: vny("ny11", "nv11", [[X("print_mint", 0, 1)], [X("print_mint", 5, 1)], [X("bb_0617", 3, 1)], [X("b_terra", 0.5, 1)], [X("print_close", 0, 1)], [["k_bp2", 0.7, 1, 0, { snapAt: 20, zoom: [1.04, 1.08] }]]],
+    ["This is the first bowl of 2027.", "It doesn't know where it's going yet.", "Maybe to a big dog.", "Maybe to a very small one with a big opinion.", "Right now it's just one line, going round.", "Happy New Year."], "the first bowl", "of 2027"),
+});
